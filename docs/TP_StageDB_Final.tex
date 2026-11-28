@@ -1,0 +1,1471 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage[top=2.0cm,bottom=2.0cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cefetBlue}{HTML}{1B365D}
+\definecolor{cefetAccent}{HTML}{2B6CB0}
+\definecolor{softBg}{HTML}{F8FAFC}
+\definecolor{codeBg}{HTML}{F1F5F9}
+\definecolor{okBg}{HTML}{F0FFF4}
+\definecolor{okBorder}{HTML}{2F855A}
+\definecolor{warnBg}{HTML}{FFFBEB}
+\definecolor{warnBorder}{HTML}{D69E2E}
+\definecolor{mutedText}{HTML}{475569}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2.5em
+\setlength{\headheight}{14pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{mutedText}CEFET-MG --- BD I e LBD I (2\textsuperscript{o} Sem./2026) | Trabalho Prático --- Stage DB}
+\fancyhead[R]{\footnotesize\color{mutedText}Grupo 10}
+\fancyfoot[C]{\footnotesize\color{mutedText}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{cefetBlue}}{\thesection.}{0.5em}{}[\vspace{-4pt}\color{cefetAccent}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{cefetAccent}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{cefetBlue}}{\thesubsubsection}{0.5em}{}
+
+\lstdefinestyle{sqlstyle}{
+  language=SQL,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{cefetBlue},
+  commentstyle=\itshape\color{mutedText},
+  stringstyle=\color{okBorder},
+  backgroundcolor=\color{codeBg},
+  frame=single,
+  rulecolor=\color{cefetBlue!25},
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{mutedText},
+  numbersep=6pt,
+  xleftmargin=12pt,
+  framexleftmargin=10pt,
+  literate={á}{\'{a}}1 {ã}{\~{a}}1 {â}{\^{a}}1 {é}{\'{e}}1 {ê}{\^{e}}1 {í}{\'{i}}1 {ó}{\'{o}}1 {ô}{\^{o}}1 {õ}{\~{o}}1 {ú}{\'{u}}1 {ç}{\c{c}}1 {Á}{\'{A}}1 {É}{\'{E}}1 {Í}{\'{I}}1 {Ó}{\'{O}}1 {Ú}{\'{U}}1 {Ç}{\c{C}}1
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% =============================================================================
+% CAPA
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{0.8cm}
+  {\large\bfseries CENTRO FEDERAL DE EDUCAÇÃO TECNOLÓGICA DE MINAS GERAIS --- CEFET-MG}\\[4pt]
+  {\normalsize Departamento de Computação (DECOM) --- Engenharia de Computação}\\[2pt]
+  {\normalsize Banco de Dados I e Laboratório de Banco de Dados I --- 5\textsuperscript{o} Período (2\textsuperscript{o} Semestre de 2026)}
+
+  \vspace{2.4cm}
+  \begin{tcolorbox}[enhanced, colback=cefetBlue, colframe=cefetBlue, arc=4pt, top=16pt, bottom=16pt, left=14pt, right=14pt]
+    \centering
+    {\LARGE\bfseries\color{white}Trabalho Prático Final --- Stage DB}\\[8pt]
+    {\large\color{white!90!cefetBlue}Sistema de Controle de Eventos Artísticos, Esportivos, Acadêmicos e Outros}\\[4pt]
+    {\small\color{white!80!cefetBlue}Etapas 1 a 5: Universo de Discurso, DER (Dia), MDR/Normalização, DDL, Gatilhos PL/pgSQL, Povoamento e Sistema Web}
+  \end{tcolorbox}
+
+  \vspace{1.5cm}
+  \begin{tcolorbox}[enhanced, colback=softBg, colframe=cefetBlue!30, arc=3pt, width=0.92\textwidth, top=10pt, bottom=10pt]
+    \begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+      \textbf{Tema (Grupo 10):} & Sistema de Controle de Eventos Artísticos, Esportivos e Acadêmicos \\
+      \textbf{Banco de Dados:} & \textbf{Stage DB} (PostgreSQL 17 em nuvem --- Supabase) \\
+      \textbf{Stack Web:} & Node.js (Express + \texttt{pg}) + HTML5 / CSS3 / JavaScript \\
+      \textbf{Integrantes:} & Caio César Nascimento Silva \\
+                              & Gabriel Massensine do Nascimento \\
+                              & Vitor de Oliveira Silva \\
+      \textbf{Professor:} & Prof.\ Evandrino Gomes Barros \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{1.0cm}
+  \begin{tcolorbox}[enhanced, colback=warnBg, colframe=warnBorder, leftrule=4pt, arc=3pt, width=0.92\textwidth, top=8pt, bottom=8pt]
+    \textbf{Link do Vídeo de Apresentação do Sistema Web (5 a 10 minutos):}\\[4pt]
+    \texttt{[INSERIR AQUI O LINK DO VÍDEO PUBLICADO NO YOUTUBE ANTES DO ENVIO NO AVA]}
+  \end{tcolorbox}
+
+  \vfill
+  {\normalsize Belo Horizonte --- MG}\\
+  {\normalsize 01 de dezembro de 2026}
+\end{center}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% =============================================================================
+% ETAPA 1 - DESCRICAO TEXTUAL DO BANCO DE DADOS
+% =============================================================================
+\section{Etapa 1 --- Descrição Textual do Banco de Dados (Universo de Discurso)}
+
+\textbf{Nome do Banco de Dados:} \textbf{Stage DB}
+
+O \textbf{Stage DB} tem como finalidade gerenciar de forma integrada o planejamento, a divulgação, a programação de atividades, as inscrições de público, o controle de participação e a emissão de certificados digitais de eventos artísticos, esportivos, acadêmicos e de outras naturezas. Do ponto de vista dos usuários administradores, organizadores e participantes, o banco centraliza todas as informações operacionais necessárias para assegurar o cumprimento rigoroso das regras de negócio durante o ciclo de vida de cada evento.
+
+Para que um evento seja cadastrado, o sistema exige o registro prévio de seu organizador responsável e do espaço físico onde será sediado. Os \textbf{organizadores} formam uma categoria que reúne tanto \textbf{pessoas físicas} --- identificadas unicamente pelo CPF e descritas pelo nome completo --- quanto \textbf{pessoas jurídicas} --- identificadas unicamente pelo CNPJ e descritas pela razão social ---, armazenando ainda os dados comuns de e-mail único e telefone de contato. Cada organizador pode promover diversos eventos ao longo do tempo ou ainda não ter promovido nenhum, enquanto todo evento é obrigatoriamente promovido por um único organizador. Os \textbf{locais de evento} são identificados por um código único e mantêm o nome do espaço, a capacidade máxima de público e o endereço completo estruturado como atributo composto (rua, número, bairro e cidade). Um mesmo local pode sediar vários eventos, mas cada evento ocorre em exatamente um local, obedecendo à regra de que o total de vagas ofertadas para o evento jamais pode ultrapassar a capacidade máxima do espaço escolhido.
+
+Cada \textbf{evento} é identificado por um código único e registra título, data de início, data de encerramento, total de vagas ofertadas, valor da taxa de inscrição (podendo ser zero para eventos gratuitos), tipo discriminador e o total acumulado de inscritos ativos, sendo este último um atributo derivado mantido automaticamente pelo sistema. Por consistência cronológica, a data de encerramento deve ser sempre igual ou posterior à data de início. Todo evento enquadra-se obrigatoriamente em exatamente uma dentre quatro subclasses disjuntas: \textbf{evento artístico} (classificação indicativa etária e gênero artístico), \textbf{evento esportivo} (modalidade disputada e categoria da competição), \textbf{evento acadêmico} (área do conhecimento e carga horária prevista) ou \textbf{evento outros} (descrição específica do tipo de evento, abrangendo feiras, ações beneficentes e encontros comunitários).
+
+Para evitar a redigitação de atividades recorrentes entre diferentes eventos, o sistema mantém um \textbf{catálogo de atividades} prévias, identificado por código único e composto por nome exclusivo e descrição da atividade. A programação interna de cada evento é então estruturada em \textbf{atividades} concretas que instanciam itens desse catálogo. Como uma atividade agendada não possui existência própria sem o evento ao qual pertence, ela é modelada como entidade fraca identificada por uma numeração sequencial interna vinculada ao respectivo evento, armazenando ainda a data de realização, a sala ou espaço interno e os horários de início e de término. A data de toda atividade deve estar contida no período de realização do evento pai, e seu horário de término deve ser estritamente posterior ao de início.
+
+O público é representado pelos \textbf{participantes}, identificados unicamente pelo CPF e cadastrados com nome completo, e-mail único e data de nascimento. Um participante pode se inscrever em vários eventos e um evento pode receber diversas inscrições, registrando-se a data da inscrição e o status do pagamento (\texttt{PENDENTE}, \texttt{PAGO}, \texttt{ISENTO} ou \texttt{CANCELADO}). Em eventos gratuitos, novas inscrições ativas recebem automaticamente o status \texttt{ISENTO}. O sistema atualiza automaticamente o total de inscritos a cada inclusão, alteração ou cancelamento, bloqueando novas inscrições quando o limite de vagas é atingido. Nos eventos artísticos com faixa etária restrita, a idade do participante na data de início do evento é verificada no ato da inscrição para garantir conformidade com a classificação etária.
+
+Paralelamente, os participantes podem atuar ou comparecer a diversas atividades da programação, relacionamento em que se registram o papel desempenhado (\texttt{OUVINTE}, \texttt{PALESTRANTE}, \texttt{MEDIADOR}, \texttt{COMPETIDOR} ou \texttt{ARTISTA}) e o indicador de presença (\texttt{S} ou \texttt{N}). Para participar de qualquer atividade, o usuário deve possuir inscrição prévia no evento correspondente com pagamento confirmado (\texttt{PAGO}) ou isenção (\texttt{ISENTO}). Por fim, o sistema gerencia a emissão de \textbf{certificados} digitais, cada qual com código único de validação, data de emissão e carga horária certificada. Modelado como entidade fraca dependente da agregação da participação entre atividade e participante, cada certificado só pode ser emitido para um par atividade--participante previamente registrado, exige presença confirmada naquela atividade e veda estruturalmente a emissão de mais de um certificado para a mesma pessoa na mesma atividade.
+
+\subsection{Consolidação das Regras de Negócio (12 Regras --- Mínimo Exigido: 10)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}Y L{5.2cm}@{}}
+\toprule
+\textbf{Cód.} & \textbf{Regra de Negócio} & \textbf{Implementação (DDL / Gatilho)} \\
+\midrule
+\textbf{RN01} & O total de vagas ofertadas para um evento (\texttt{vagas\_totais}) não pode ultrapassar a capacidade máxima (\texttt{capacidade\_max}) do local escolhido. & Gatilho 1 (\texttt{trg\_validar\_vagas\_capacidade}) + \texttt{CHECK (capacidade\_max > 0)}. \\
+\textbf{RN02} & Um organizador é exclusivamente Pessoa Física (CPF de 11 dígitos) ou Pessoa Jurídica (CNPJ de 14 dígitos), nunca ambos simultaneamente. & Categoria \texttt{U} + \texttt{CHECK} de formato + Gatilho 2 (\texttt{trg\_disjuncao\_pf} / \texttt{trg\_disjuncao\_pj}). \\
+\textbf{RN03} & Todo evento pertence a exatamente uma categoria disjunta (\texttt{ARTISTICO}, \texttt{ESPORTIVO}, \texttt{ACADEMICO} ou \texttt{OUTROS}) coerente com sua subclasse. & \texttt{CHECK (tipo\_evento IN (...))} + Gatilho 3 (\texttt{trg\_sub\_*} nas 4 subclasses). \\
+\textbf{RN04} & A data de realização de toda atividade deve estar contida no intervalo \texttt{[data\_inicio, data\_fim]} do evento proprietário. & Gatilho 4 (\texttt{trg\_validar\_data\_atividade}). \\
+\textbf{RN05} & Novas inscrições ativas são bloqueadas caso o limite \texttt{vagas\_totais} do evento já tenha sido atingido. & Gatilho 5 (\texttt{trg\_validar\_inscricao}) + \texttt{CHECK (total\_inscritos <= vagas\_totais)}. \\
+\textbf{RN06} & Em eventos artísticos, a idade do participante na data de início do evento deve ser maior ou igual à \texttt{classificacao\_etaria} exigida. & Gatilho 5 (\texttt{trg\_validar\_inscricao}) + \texttt{CHECK (classificacao\_etaria IN (0,10,12,14,16,18))}. \\
+\textbf{RN07} & Um participante só pode ser vinculado a uma atividade se possuir inscrição prévia no respectivo evento com status \texttt{PAGO} ou \texttt{ISENTO}. & Gatilho 6 (\texttt{trg\_validar\_participacao}). \\
+\textbf{RN08} & Um certificado só pode ser emitido se existir registro em \texttt{PARTICIPA} para o par \texttt{(atividade, participante)}, com presença confirmada (\texttt{presenca = 'S'}) e limite de 1 certificado por participação. & PK/FK composta em \texttt{CERTIFICADO} referenciando \texttt{PARTICIPA} + Gatilho 7 (\texttt{trg\_validar\_certificado}). \\
+\textbf{RN09} & Em eventos gratuitos (\texttt{valor\_inscricao = 0}), toda inscrição ativa recebe automaticamente \texttt{status\_pagamento = 'ISENTO'}. & Gatilho 5 (\texttt{trg\_validar\_inscricao}). \\
+\textbf{RN10} & O atributo derivado \texttt{EVENTO.total\_inscritos} é recalculado automaticamente a cada inclusão, alteração ou remoção em \texttt{INSCREVE}. & Gatilho 5b (\texttt{trg\_atualizar\_total\_inscritos}). \\
+\textbf{RN11} & A data de encerramento de um evento deve ser igual ou posterior à de início (\texttt{data\_fim >= data\_inicio}), e toda atividade deve ter \texttt{hora\_fim > hora\_inicio}. & Restrições estruturais \texttt{CHECK} em \texttt{EVENTO} e \texttt{ATIVIDADE}. \\
+\textbf{RN12} & Todo evento possui obrigatoriamente um organizador e um local; toda atividade depende de um evento pai e instancia exatamente um item do catálogo; CPF, CNPJ, e-mail e \texttt{cod\_validacao} são únicos. & Chaves primárias, \texttt{FK NOT NULL}, \texttt{UNIQUE} e PK composta \texttt{(cod\_evento, num\_atividade)}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+% ETAPA 2 - DIAGRAMA ER/EER (DIA) E EXPLICACAO
+% =============================================================================
+\clearpage
+\section{Etapa 2 --- Diagramação do Banco em MER/EER (Dia) e Explicação do DER}
+
+O Diagrama Entidade-Relacionamento Estendido (DER/EER) do \textbf{Stage DB} foi elaborado exclusivamente na ferramenta \textbf{Dia Diagram Editor (v0.97.2)} seguindo rigorosamente a notação de Elmasri \& Navathe (7\textsuperscript{a} edição, Capítulos 3 e 4). A versão final incorporou integralmente todas as sugestões de aprimoramento apresentadas pelo professor na arguição de 13/11/2026:
+
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Categoria / Tipo União (\texttt{U}) para \texttt{ORGANIZADOR}:} substituição da antiga chave ambígua \texttt{CNPJ\_CPF} pela união das entidades fortes \texttt{PESSOA\_FISICA} (\underline{\texttt{CPF}}, \texttt{Nome}) e \texttt{PESSOA\_JURIDICA} (\underline{\texttt{CNPJ}}, \texttt{Razao\_Social}), deixando em \texttt{ORGANIZADOR} os atributos comuns (\texttt{Email}, \texttt{Telefone}).
+  \item \textbf{Inclusão de \texttt{CATALOGO\_ATIVIDADE} ($1:N$ com \texttt{ATIVIDADE}):} separação dos dados reutilizáveis da atividade (\texttt{Cod\_Catalogo}, \texttt{Nome\_Atividade}, \texttt{Descricao}) dos dados específicos de agendamento de cada instância em um evento (\texttt{Num\_Atividade}, \texttt{Data\_Atividade}, \texttt{Sala\_Espaco}, \texttt{Hora\_Inicio}, \texttt{Hora\_Fim}).
+  \item \textbf{Especialização Total e Disjunta com \texttt{EVENTO\_OUTROS}:} adição da quarta subclasse \texttt{EVENTO\_OUTROS} (\texttt{Descricao\_Tipo}) e correção da ligação \texttt{EVENTO} $\rightarrow$ círculo \texttt{d} para \textbf{linha dupla} (especialização total), alinhando diagrama e descrição textual.
+  \item \textbf{Agregação \texttt{PARTICIPA} + Entidade Fraca \texttt{CERTIFICADO}:} remoção dos relacionamentos binários independentes \texttt{RECEBE} e \texttt{EMITE}; \texttt{PARTICIPA} foi modelado como \textbf{Agregação / Entidade Associativa} ligada $1:1$ via relacionamento identificador \texttt{EMITE} à entidade fraca \texttt{CERTIFICADO}, garantindo estruturalmente a vinculação ao par \texttt{(ATIVIDADE, PARTICIPANTE)} e a unicidade da emissão.
+  \item \textbf{Enxugamento de escopo:} acolhendo a ponderação do professor quanto ao número de telas CRUD na Etapa 5, removeu-se o par \texttt{PATROCINADOR}/\texttt{PATROCINA}, mantendo o núcleo completo e coeso em \textbf{15 tabelas}.
+\end{enumerate}
+
+\begin{landscape}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth,height=0.80\textheight,keepaspectratio]{StageDB_DER.png}
+  \caption{Diagrama Entidade-Relacionamento Estendido (DER/EER) final do \textbf{Stage DB}, elaborado na ferramenta Dia (\texttt{StageDB\_DER.dia}).}
+\end{figure}
+\end{landscape}
+
+\subsection{Explicação Detalhada das Entidades, Subclasses, Categoria e Agregação}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{2.7cm}L{2.9cm}Y@{}}
+\toprule
+\textbf{Elemento} & \textbf{Classificação} & \textbf{Chave no DER} & \textbf{Atributos e Papel no Domínio} \\
+\midrule
+\texttt{PESSOA\_FISICA} & Entidade Forte & \underline{\texttt{CPF}} & \texttt{Nome}. Superclasse da categoria \texttt{ORGANIZADOR}. \\
+\texttt{PESSOA\_JURIDICA} & Entidade Forte & \underline{\texttt{CNPJ}} & \texttt{Razao\_Social}. Superclasse da categoria \texttt{ORGANIZADOR}. \\
+\texttt{ORGANIZADOR} & Categoria (\texttt{U}, total) & Herdada (substituta no MDR) & \texttt{Email}, \texttt{Telefone}. Representa o responsável que promove eventos (\texttt{PF} $\cup$ \texttt{PJ}). \\
+\texttt{LOCAL\_EVENTO} & Entidade Forte & \underline{\texttt{Cod\_Local}} & \texttt{Nome\_Local}, \texttt{Capacidade\_Max} e atributo \textbf{composto} \texttt{Endereco} (\texttt{Rua}, \texttt{Numero}, \texttt{Bairro}, \texttt{Cidade}). \\
+\texttt{EVENTO} & Superclasse Forte & \underline{\texttt{Cod\_Evento}} & \texttt{Titulo}, \texttt{Data\_Inicio}, \texttt{Data\_Fim}, \texttt{Vagas\_Totais}, \texttt{Valor\_Inscricao}, \texttt{Tipo\_Evento} (discriminador) e \texttt{Total\_Inscritos} (\textbf{derivado} --- elipse tracejada). \\
+\texttt{EVENTO\_ARTISTICO}, \texttt{ESPORTIVO}, \texttt{ACADEMICO}, \texttt{OUTROS} & Subclasses EER (\texttt{d}, total) & Herdam \underline{\texttt{Cod\_Evento}} & Artístico (\texttt{Classificacao\_Etaria}, \texttt{Genero\_Artistico}); Esportivo (\texttt{Modalidade}, \texttt{Categoria}); Acadêmico (\texttt{Area\_Conhecimento}, \texttt{Carga\_Horaria}); Outros (\texttt{Descricao\_Tipo}). \\
+\texttt{CATALOGO\_ATIVIDADE} & Entidade Forte & \underline{\texttt{Cod\_Catalogo}} & \texttt{Nome\_Atividade}, \texttt{Descricao}. Catálogo reutilizável de tipos/nomes de atividades. \\
+\texttt{ATIVIDADE} & Entidade Fraca & \texttt{Num\_Atividade} (parcial) & \texttt{Data\_Atividade}, \texttt{Sala\_Espaco}, \texttt{Hora\_Inicio}, \texttt{Hora\_Fim}. Identificada por \texttt{EVENTO} via \texttt{Compõe}. \\
+\texttt{PARTICIPANTE} & Entidade Forte & \underline{\texttt{CPF}} & \texttt{Nome}, \texttt{Email}, \texttt{Data\_Nascimento}. Público inscrito e atuante nos eventos. \\
+\texttt{PARTICIPA} & Agregação / Ent.\ Associativa & Par (\texttt{ATIVIDADE}, \texttt{PARTICIPANTE}) & \texttt{Papel}, \texttt{Presenca}. Agrupa a associação $N:M$ permitindo o vínculo direto com \texttt{CERTIFICADO}. \\
+\texttt{CERTIFICADO} & Entidade Fraca & \texttt{Cod\_Validacao} (parcial) & \texttt{Data\_Emissao}, \texttt{Carga\_Horaria}. Dependente $1:1$ da agregação \texttt{PARTICIPA}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Explicação dos Relacionamentos, Cardinalidades e Participações}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{3.5cm}L{1.5cm}Y@{}}
+\toprule
+\textbf{Relacionamento} & \textbf{Participantes} & \textbf{Razão} & \textbf{Restrições de Participação e Atributos Próprios} \\
+\midrule
+\texttt{PROMOVE} & \texttt{ORGANIZADOR} --- \texttt{EVENTO} & $1:N$ & Parcial em \texttt{ORGANIZADOR} (linha simples) e \textbf{total} em \texttt{EVENTO} (linha dupla). \\
+\texttt{SEDIA} & \texttt{LOCAL\_EVENTO} --- \texttt{EVENTO} & $1:N$ & Parcial em \texttt{LOCAL\_EVENTO} e \textbf{total} em \texttt{EVENTO}. \\
+\texttt{Compõe} (Identif.) & \texttt{EVENTO} --- \texttt{ATIVIDADE} & $1:N$ & Losango duplo; \textbf{total} em ambos os lados (todo evento possui programação e nenhuma atividade existe sem evento). \\
+\texttt{INSTANCIA} & \texttt{CATALOGO\_ATIVIDADE} --- \texttt{ATIVIDADE} & $1:N$ & Parcial no catálogo e \textbf{total} em \texttt{ATIVIDADE} (toda atividade referencia um item do catálogo). \\
+\texttt{INSCREVE} & \texttt{EVENTO} --- \texttt{PARTICIPANTE} & $N:M$ & Parcial em ambos. Atributos próprios: \texttt{Data\_Inscricao} e \texttt{Status\_Pagamento}. \\
+\texttt{PARTICIPA} (Agreg.) & \texttt{ATIVIDADE} --- \texttt{PARTICIPANTE} & $N:M$ & Parcial em ambos. Atributos próprios: \texttt{Papel} e \texttt{Presenca}. \\
+\texttt{EMITE} (Identif.) & \texttt{PARTICIPA} --- \texttt{CERTIFICADO} & $1:1$ & Losango duplo; parcial em \texttt{PARTICIPA} (nem toda participação gera certificado) e \textbf{total} em \texttt{CERTIFICADO}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+% ETAPA 3 - MODELO RELACIONAL (MDR), NORMALIZACAO, DDL E GATILHOS
+% =============================================================================
+\clearpage
+\section{Etapa 3 --- Construção do Banco de Dados Relacional (MDR), DDL e Gatilhos}
+
+\subsection{Explicação do Mapeamento ER/EER para Relacional (Cap.\ 9 --- Elmasri \& Navathe)}
+
+O Modelo de Dados Relacional (MDR) foi obtido aplicando metodicamente as Etapas 1 a 9 do algoritmo de mapeamento visto em aula, resultando em \textbf{15 relações}:
+
+\begin{itemize}[leftmargin=1.3em, itemsep=2.5pt]
+  \item \textbf{Etapa 1 (Entidades regulares e atributo composto):} geraram \texttt{LOCAL\_EVENTO} (achatando \texttt{Endereco} nas colunas atômicas \texttt{rua}, \texttt{numero}, \texttt{bairro} e \texttt{cidade}), \texttt{CATALOGO\_ATIVIDADE}, \texttt{PARTICIPANTE} e \texttt{EVENTO}.
+  \item \textbf{Etapa 3 (Entidades fracas):} \texttt{ATIVIDADE} recebeu a chave primária do proprietário \texttt{EVENTO} (\texttt{cod\_evento}) combinada à sua chave parcial (\texttt{num\_atividade}), formando a PK composta \texttt{(cod\_evento, num\_atividade)}. \texttt{CERTIFICADO}, entidade fraca ligada $1:1$ à agregação \texttt{PARTICIPA}, recebeu a FK composta \texttt{(cod\_evento, num\_atividade, cpf\_participante)} como sua própria PK, com \texttt{cod\_validacao} declarado \texttt{UNIQUE NOT NULL}.
+  \item \textbf{Etapa 5 (Relacionamentos $1:N$ regulares):} \texttt{PROMOVE} e \texttt{SEDIA} propagaram \texttt{id\_organizador} e \texttt{cod\_local} como FKs \texttt{NOT NULL} em \texttt{EVENTO}; \texttt{INSTANCIA} propagou \texttt{cod\_catalogo NOT NULL} para \texttt{ATIVIDADE}.
+  \item \textbf{Etapa 6 (Relacionamentos $N:M$ e Agregação):} \texttt{INSCREVE} gerou tabela própria com PK \texttt{(cod\_evento, cpf\_participante)}; a agregação \texttt{PARTICIPA} gerou tabela própria com PK \texttt{(cod\_evento, num\_atividade, cpf\_participante)} referenciando \texttt{ATIVIDADE} e \texttt{PARTICIPANTE}.
+  \item \textbf{Etapa 8 --- Opção 1 (Especialização total e disjunta de \texttt{EVENTO}):} manteve-se a superclasse \texttt{EVENTO} e criou-se uma relação para cada uma das quatro subclasses (\texttt{EVENTO\_ARTISTICO}, \texttt{EVENTO\_ESPORTIVO}, \texttt{EVENTO\_ACADEMICO} e \texttt{EVENTO\_OUTROS}), todas compartilhando \texttt{cod\_evento} como PK e FK para \texttt{EVENTO}, evitando colunas nulas desnecessárias (Diretriz 3 do Cap.\ 14).
+  \item \textbf{Etapa 9 (Categoria / Tipo União \texttt{ORGANIZADOR}):} como as superclasses \texttt{PESSOA\_FISICA} (\underline{\texttt{cpf}}) e \texttt{PESSOA\_JURIDICA} (\underline{\texttt{cnpj}}) têm chaves distintas, criou-se a \textbf{chave substituta} \texttt{id\_organizador} como PK de \texttt{ORGANIZADOR}, adicionada como FK \texttt{UNIQUE NOT NULL} em ambas as superclasses.
+\end{itemize}
+
+\subsubsection{Verificação das Três Formas Normais (1FN, 2FN e 3FN --- Cap.\ 14)}
+
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+  \item \textbf{1FN:} todos os atributos possuem domínios atômicos (\texttt{Endereco} foi decomposto em colunas simples; não há atributos multivalorados nem relações aninhadas).
+  \item \textbf{2FN:} nas 11 relações de chave simples a 2FN vale automaticamente; nas 4 relações de chave composta (\texttt{ATIVIDADE}, \texttt{INSCREVE}, \texttt{PARTICIPA}, \texttt{CERTIFICADO}), todos os atributos não-chave possuem dependência funcional total da chave completa.
+  \item \textbf{3FN / FNBC:} nenhum atributo não-chave depende transitivamente da PK. A extração de \texttt{CATALOGO\_ATIVIDADE} eliminou redundância e dependência transitiva sobre \texttt{nome\_atividade} em \texttt{ATIVIDADE}; \texttt{cod\_validacao} e \texttt{id\_organizador} em \texttt{PF}/\texttt{PJ} são superchaves (\texttt{UNIQUE}). Apenas o atributo derivado \texttt{EVENTO.total\_inscritos} representa uma desnormalização controlada inter-tabelas, mantida estritamente sincronizada pelo Gatilho 5b.
+\end{itemize}
+
+\subsection{Comandos DDL das 15 Tabelas (PostgreSQL 17 --- Supabase)}
+
+O script \texttt{01\_ddl\_tabelas.sql} foi aplicado como migração no projeto PostgreSQL 17 \texttt{stage-db} (região \texttt{sa-east-1}):
+
+\begin{lstlisting}[style=sqlstyle]
+-- =============================================================================
+-- Stage DB - Etapa 3: DDL (Modelo de Dados Relacional - PostgreSQL 17)
+-- Mapeamento integral do DER (StageDB_DER.dia) segundo Elmasri & Navathe (Cap. 9)
+-- =============================================================================
+
+-- Limpeza segura em ordem inversa de dependencias (opcional para recriacao)
+DROP TABLE IF EXISTS certificado CASCADE;
+DROP TABLE IF EXISTS participa CASCADE;
+DROP TABLE IF EXISTS inscreve CASCADE;
+DROP TABLE IF EXISTS participante CASCADE;
+DROP TABLE IF EXISTS atividade CASCADE;
+DROP TABLE IF EXISTS catalogo_atividade CASCADE;
+DROP TABLE IF EXISTS evento_outros CASCADE;
+DROP TABLE IF EXISTS evento_academico CASCADE;
+DROP TABLE IF EXISTS evento_esportivo CASCADE;
+DROP TABLE IF EXISTS evento_artistico CASCADE;
+DROP TABLE IF EXISTS evento CASCADE;
+DROP TABLE IF EXISTS local_evento CASCADE;
+DROP TABLE IF EXISTS pessoa_juridica CASCADE;
+DROP TABLE IF EXISTS pessoa_fisica CASCADE;
+DROP TABLE IF EXISTS organizador CASCADE;
+
+-- -----------------------------------------------------------------------------
+-- 1. CATEGORIA / TIPO UNIAO: ORGANIZADOR = PESSOA_FISICA U PESSOA_JURIDICA
+--    (Cap. 9, Etapa 9 - chave substituta id_organizador)
+-- -----------------------------------------------------------------------------
+CREATE TABLE organizador (
+    id_organizador SERIAL PRIMARY KEY,
+    email          VARCHAR(120) NOT NULL UNIQUE,
+    telefone       VARCHAR(20)  NOT NULL
+);
+
+CREATE TABLE pessoa_fisica (
+    cpf            CHAR(11)     PRIMARY KEY,
+    nome           VARCHAR(120) NOT NULL,
+    id_organizador INTEGER      NOT NULL UNIQUE,
+    CONSTRAINT chk_pf_cpf CHECK (cpf ~ '^[0-9]{11}$'),
+    CONSTRAINT fk_pf_organizador
+        FOREIGN KEY (id_organizador)
+        REFERENCES organizador(id_organizador)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE pessoa_juridica (
+    cnpj           CHAR(14)     PRIMARY KEY,
+    razao_social   VARCHAR(150) NOT NULL,
+    id_organizador INTEGER      NOT NULL UNIQUE,
+    CONSTRAINT chk_pj_cnpj CHECK (cnpj ~ '^[0-9]{14}$'),
+    CONSTRAINT fk_pj_organizador
+        FOREIGN KEY (id_organizador)
+        REFERENCES organizador(id_organizador)
+        ON DELETE CASCADE
+);
+
+-- -----------------------------------------------------------------------------
+-- 2. ENTIDADE REGULAR: LOCAL_EVENTO (Etapa 1 - composto Endereco achatado)
+-- -----------------------------------------------------------------------------
+CREATE TABLE local_evento (
+    cod_local      SERIAL       PRIMARY KEY,
+    nome_local     VARCHAR(120) NOT NULL,
+    capacidade_max INTEGER      NOT NULL,
+    rua            VARCHAR(120) NOT NULL,
+    numero         VARCHAR(15)  NOT NULL,
+    bairro         VARCHAR(80)  NOT NULL,
+    cidade         VARCHAR(80)  NOT NULL,
+    CONSTRAINT chk_local_capacidade CHECK (capacidade_max > 0)
+);
+
+-- -----------------------------------------------------------------------------
+-- 3. SUPERCLASSE: EVENTO (Etapas 1 e 5 - FKs de PROMOVE e SEDIA)
+-- -----------------------------------------------------------------------------
+CREATE TABLE evento (
+    cod_evento      SERIAL        PRIMARY KEY,
+    titulo          VARCHAR(150)  NOT NULL,
+    data_inicio     DATE          NOT NULL,
+    data_fim        DATE          NOT NULL,
+    vagas_totais    INTEGER       NOT NULL,
+    valor_inscricao NUMERIC(10,2) NOT NULL DEFAULT 0.00,
+    tipo_evento     VARCHAR(15)   NOT NULL,
+    total_inscritos INTEGER       NOT NULL DEFAULT 0,
+    id_organizador  INTEGER       NOT NULL,
+    cod_local       INTEGER       NOT NULL,
+    CONSTRAINT chk_evento_datas           CHECK (data_fim >= data_inicio),
+    CONSTRAINT chk_evento_vagas           CHECK (vagas_totais > 0),
+    CONSTRAINT chk_evento_valor           CHECK (valor_inscricao >= 0),
+    CONSTRAINT chk_evento_tipo            CHECK (tipo_evento IN ('ARTISTICO', 'ESPORTIVO', 'ACADEMICO', 'OUTROS')),
+    CONSTRAINT chk_evento_total_inscritos CHECK (total_inscritos >= 0 AND total_inscritos <= vagas_totais),
+    CONSTRAINT fk_evento_organizador
+        FOREIGN KEY (id_organizador)
+        REFERENCES organizador(id_organizador)
+        ON DELETE RESTRICT,
+    CONSTRAINT fk_evento_local
+        FOREIGN KEY (cod_local)
+        REFERENCES local_evento(cod_local)
+        ON DELETE RESTRICT
+);
+
+-- -----------------------------------------------------------------------------
+-- 4. SUBCLASSES DISJUNTAS E TOTAIS DE EVENTO (Etapa 8 - Opcao 1)
+-- -----------------------------------------------------------------------------
+CREATE TABLE evento_artistico (
+    cod_evento           INTEGER     PRIMARY KEY,
+    classificacao_etaria INTEGER     NOT NULL,
+    genero_artistico     VARCHAR(60) NOT NULL,
+    CONSTRAINT chk_art_classificacao CHECK (classificacao_etaria IN (0, 10, 12, 14, 16, 18)),
+    CONSTRAINT fk_art_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE evento_esportivo (
+    cod_evento INTEGER     PRIMARY KEY,
+    modalidade VARCHAR(60) NOT NULL,
+    categoria  VARCHAR(60) NOT NULL,
+    CONSTRAINT fk_esp_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE evento_academico (
+    cod_evento        INTEGER     PRIMARY KEY,
+    area_conhecimento VARCHAR(80) NOT NULL,
+    carga_horaria     INTEGER     NOT NULL,
+    CONSTRAINT chk_aca_carga CHECK (carga_horaria > 0),
+    CONSTRAINT fk_aca_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE evento_outros (
+    cod_evento     INTEGER      PRIMARY KEY,
+    descricao_tipo VARCHAR(150) NOT NULL,
+    CONSTRAINT fk_out_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE
+);
+
+-- -----------------------------------------------------------------------------
+-- 5. CATALOGO DE ATIVIDADES E ENTIDADE FRACA ATIVIDADE (Etapas 1, 3 e 5)
+-- -----------------------------------------------------------------------------
+CREATE TABLE catalogo_atividade (
+    cod_catalogo   SERIAL       PRIMARY KEY,
+    nome_atividade VARCHAR(120) NOT NULL UNIQUE,
+    descricao      VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE atividade (
+    cod_evento     INTEGER     NOT NULL,
+    num_atividade  INTEGER     NOT NULL,
+    data_atividade DATE        NOT NULL,
+    sala_espaco    VARCHAR(80) NOT NULL,
+    hora_inicio    TIME        NOT NULL,
+    hora_fim       TIME        NOT NULL,
+    cod_catalogo   INTEGER     NOT NULL,
+    CONSTRAINT pk_atividade PRIMARY KEY (cod_evento, num_atividade),
+    CONSTRAINT chk_ativ_num     CHECK (num_atividade > 0),
+    CONSTRAINT chk_ativ_horario CHECK (hora_fim > hora_inicio),
+    CONSTRAINT fk_ativ_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_ativ_catalogo
+        FOREIGN KEY (cod_catalogo)
+        REFERENCES catalogo_atividade(cod_catalogo)
+        ON DELETE RESTRICT
+);
+
+-- -----------------------------------------------------------------------------
+-- 6. PARTICIPANTE, INSCRICAO (N:M) E AGREGACAO PARTICIPA (N:M) (Etapas 1 e 6)
+-- -----------------------------------------------------------------------------
+CREATE TABLE participante (
+    cpf             CHAR(11)     PRIMARY KEY,
+    nome            VARCHAR(120) NOT NULL,
+    email           VARCHAR(120) NOT NULL UNIQUE,
+    data_nascimento DATE         NOT NULL,
+    CONSTRAINT chk_part_cpf CHECK (cpf ~ '^[0-9]{11}$')
+);
+
+CREATE TABLE inscreve (
+    cod_evento       INTEGER     NOT NULL,
+    cpf_participante CHAR(11)    NOT NULL,
+    data_inscricao   DATE        NOT NULL DEFAULT CURRENT_DATE,
+    status_pagamento VARCHAR(15) NOT NULL,
+    CONSTRAINT pk_inscreve PRIMARY KEY (cod_evento, cpf_participante),
+    CONSTRAINT chk_inscreve_status
+        CHECK (status_pagamento IN ('PENDENTE', 'PAGO', 'ISENTO', 'CANCELADO')),
+    CONSTRAINT fk_inscreve_evento
+        FOREIGN KEY (cod_evento)
+        REFERENCES evento(cod_evento)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_inscreve_participante
+        FOREIGN KEY (cpf_participante)
+        REFERENCES participante(cpf)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE participa (
+    cod_evento       INTEGER     NOT NULL,
+    num_atividade    INTEGER     NOT NULL,
+    cpf_participante CHAR(11)    NOT NULL,
+    papel            VARCHAR(20) NOT NULL,
+    presenca         CHAR(1)     NOT NULL DEFAULT 'N',
+    CONSTRAINT pk_participa PRIMARY KEY (cod_evento, num_atividade, cpf_participante),
+    CONSTRAINT chk_part_papel
+        CHECK (papel IN ('OUVINTE', 'PALESTRANTE', 'MEDIADOR', 'COMPETIDOR', 'ARTISTA')),
+    CONSTRAINT chk_part_presenca CHECK (presenca IN ('S', 'N')),
+    CONSTRAINT fk_participa_atividade
+        FOREIGN KEY (cod_evento, num_atividade)
+        REFERENCES atividade(cod_evento, num_atividade)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_participa_participante
+        FOREIGN KEY (cpf_participante)
+        REFERENCES participante(cpf)
+        ON DELETE CASCADE
+);
+
+-- -----------------------------------------------------------------------------
+-- 7. ENTIDADE FRACA CERTIFICADO DEPENDENTE DA AGREGACAO PARTICIPA (Etapas 3 e 4)
+--    PK = FK composta garante estruturalmente:
+--    (a) so existe certificado se houver participacao previa em PARTICIPA;
+--    (b) no maximo 1 certificado por participante na mesma atividade.
+-- -----------------------------------------------------------------------------
+CREATE TABLE certificado (
+    cod_evento       INTEGER      NOT NULL,
+    num_atividade    INTEGER      NOT NULL,
+    cpf_participante CHAR(11)     NOT NULL,
+    cod_validacao    VARCHAR(32)  NOT NULL UNIQUE,
+    data_emissao     DATE         NOT NULL DEFAULT CURRENT_DATE,
+    carga_horaria    NUMERIC(5,2) NOT NULL,
+    CONSTRAINT pk_certificado PRIMARY KEY (cod_evento, num_atividade, cpf_participante),
+    CONSTRAINT chk_cert_carga CHECK (carga_horaria > 0),
+    CONSTRAINT fk_cert_participa
+        FOREIGN KEY (cod_evento, num_atividade, cpf_participante)
+        REFERENCES participa(cod_evento, num_atividade, cpf_participante)
+        ON DELETE CASCADE
+);
+\end{lstlisting}
+
+\begin{tcolorbox}[enhanced, colback=okBg, colframe=okBorder, leftrule=3pt, arc=2pt, top=5pt, bottom=5pt]
+\footnotesize
+\textbf{Saída do SGBD (PostgreSQL 17 / Supabase --- migração \texttt{create\_stagedb\_tables}):}\\
+\texttt{CREATE TABLE} executado com sucesso para todas as 15 relações (\texttt{"success": true}), sem erros de integridade referencial.
+\end{tcolorbox}
+
+\subsection{Implementação dos 7 Gatilhos PL/pgSQL (Mínimo Exigido: 5)}
+
+O script \texttt{02\_triggers.sql} implementa 7 gatilhos reais (além do gatilho complementar de atualização automática do atributo derivado \texttt{total\_inscritos}) validando as regras de negócio dinâmicas diretamente no servidor PostgreSQL:
+
+\begin{lstlisting}[style=sqlstyle]
+-- =============================================================================
+-- Stage DB - Etapa 3: Gatilhos (Triggers PL/pgSQL - 7 regras de negocio)
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 1: Vagas do evento nao podem ultrapassar capacidade maxima do local
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_vagas_capacidade()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_capacidade INTEGER;
+BEGIN
+    SELECT capacidade_max INTO v_capacidade
+      FROM local_evento
+     WHERE cod_local = NEW.cod_local;
+
+    IF NEW.vagas_totais > v_capacidade THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN01): vagas_totais (%) excede a capacidade maxima (%) do local escolhido.',
+            NEW.vagas_totais, v_capacidade;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_vagas_capacidade ON evento;
+CREATE TRIGGER trg_validar_vagas_capacidade
+BEFORE INSERT OR UPDATE OF vagas_totais, cod_local ON evento
+FOR EACH ROW EXECUTE FUNCTION fn_validar_vagas_capacidade();
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 2: Disjuncao da categoria ORGANIZADOR (nao pode ser PF e PJ ao mesmo tempo)
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_disjuncao_organizador()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_TABLE_NAME = 'pessoa_fisica' THEN
+        IF EXISTS (SELECT 1 FROM pessoa_juridica WHERE id_organizador = NEW.id_organizador) THEN
+            RAISE EXCEPTION 'Regra de negocio violada (RN02): id_organizador % ja esta vinculado a uma Pessoa Juridica.',
+                NEW.id_organizador;
+        END IF;
+    ELSIF TG_TABLE_NAME = 'pessoa_juridica' THEN
+        IF EXISTS (SELECT 1 FROM pessoa_fisica WHERE id_organizador = NEW.id_organizador) THEN
+            RAISE EXCEPTION 'Regra de negocio violada (RN02): id_organizador % ja esta vinculado a uma Pessoa Fisica.',
+                NEW.id_organizador;
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_disjuncao_pf ON pessoa_fisica;
+CREATE TRIGGER trg_disjuncao_pf
+BEFORE INSERT OR UPDATE OF id_organizador ON pessoa_fisica
+FOR EACH ROW EXECUTE FUNCTION fn_validar_disjuncao_organizador();
+
+DROP TRIGGER IF EXISTS trg_disjuncao_pj ON pessoa_juridica;
+CREATE TRIGGER trg_disjuncao_pj
+BEFORE INSERT OR UPDATE OF id_organizador ON pessoa_juridica
+FOR EACH ROW EXECUTE FUNCTION fn_validar_disjuncao_organizador();
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 3: Consistencia da especializacao disjunta de EVENTO
+--            (subclasse deve coincidir com evento.tipo_evento)
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_subclasse_evento()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_tipo     VARCHAR(15);
+    v_esperado VARCHAR(15) := TG_ARGV[0];
+BEGIN
+    SELECT tipo_evento INTO v_tipo
+      FROM evento
+     WHERE cod_evento = NEW.cod_evento;
+
+    IF v_tipo IS DISTINCT FROM v_esperado THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN03): evento % e do tipo %, nao pode ser inserido na subclasse %.',
+            NEW.cod_evento, v_tipo, v_esperado;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_sub_artistico ON evento_artistico;
+CREATE TRIGGER trg_sub_artistico
+BEFORE INSERT OR UPDATE ON evento_artistico
+FOR EACH ROW EXECUTE FUNCTION fn_validar_subclasse_evento('ARTISTICO');
+
+DROP TRIGGER IF EXISTS trg_sub_esportivo ON evento_esportivo;
+CREATE TRIGGER trg_sub_esportivo
+BEFORE INSERT OR UPDATE ON evento_esportivo
+FOR EACH ROW EXECUTE FUNCTION fn_validar_subclasse_evento('ESPORTIVO');
+
+DROP TRIGGER IF EXISTS trg_sub_academico ON evento_academico;
+CREATE TRIGGER trg_sub_academico
+BEFORE INSERT OR UPDATE ON evento_academico
+FOR EACH ROW EXECUTE FUNCTION fn_validar_subclasse_evento('ACADEMICO');
+
+DROP TRIGGER IF EXISTS trg_sub_outros ON evento_outros;
+CREATE TRIGGER trg_sub_outros
+BEFORE INSERT OR UPDATE ON evento_outros
+FOR EACH ROW EXECUTE FUNCTION fn_validar_subclasse_evento('OUTROS');
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 4: Data da atividade deve estar dentro do periodo do evento pai
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_data_atividade()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_inicio DATE;
+    v_fim    DATE;
+BEGIN
+    SELECT data_inicio, data_fim INTO v_inicio, v_fim
+      FROM evento
+     WHERE cod_evento = NEW.cod_evento;
+
+    IF NEW.data_atividade < v_inicio OR NEW.data_atividade > v_fim THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN04): data da atividade (%) fora do periodo do evento (% a %).',
+            NEW.data_atividade, v_inicio, v_fim;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_data_atividade ON atividade;
+CREATE TRIGGER trg_validar_data_atividade
+BEFORE INSERT OR UPDATE OF data_atividade, cod_evento ON atividade
+FOR EACH ROW EXECUTE FUNCTION fn_validar_data_atividade();
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 5: Validacoes na inscricao (isencao em evento gratuito, limite de vagas
+--            e classificacao etaria em eventos artisticos) + atualizacao automatica
+--            do atributo derivado EVENTO.total_inscritos
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_inscricao()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_evento       RECORD;
+    v_classif      INTEGER;
+    v_dt_nasc      DATE;
+    v_idade        INTEGER;
+    v_ativos_atual INTEGER;
+BEGIN
+    SELECT cod_evento, data_inicio, vagas_totais, valor_inscricao, tipo_evento
+      INTO v_evento
+      FROM evento
+     WHERE cod_evento = NEW.cod_evento;
+
+    -- Evento gratuito define automaticamente status_pagamento = 'ISENTO' (exceto cancelamento)
+    IF v_evento.valor_inscricao = 0 AND NEW.status_pagamento <> 'CANCELADO' THEN
+        NEW.status_pagamento := 'ISENTO';
+    END IF;
+
+    -- Checagem de lotacao quando a inscricao esta ativa (nao cancelada)
+    IF NEW.status_pagamento <> 'CANCELADO' THEN
+        SELECT COUNT(*) INTO v_ativos_atual
+          FROM inscreve
+         WHERE cod_evento = NEW.cod_evento
+           AND status_pagamento <> 'CANCELADO'
+           AND NOT (TG_OP = 'UPDATE' AND cpf_participante = OLD.cpf_participante);
+
+        IF v_ativos_atual >= v_evento.vagas_totais THEN
+            RAISE EXCEPTION 'Regra de negocio violada (RN05): evento % atingiu o limite de % vagas.',
+                NEW.cod_evento, v_evento.vagas_totais;
+        END IF;
+
+        -- Checagem de classificacao etaria para eventos artisticos
+        IF v_evento.tipo_evento = 'ARTISTICO' THEN
+            SELECT classificacao_etaria INTO v_classif
+              FROM evento_artistico
+             WHERE cod_evento = NEW.cod_evento;
+
+            IF v_classif IS NOT NULL AND v_classif > 0 THEN
+                SELECT data_nascimento INTO v_dt_nasc
+                  FROM participante
+                 WHERE cpf = NEW.cpf_participante;
+
+                v_idade := EXTRACT(YEAR FROM AGE(v_evento.data_inicio, v_dt_nasc));
+                IF v_idade < v_classif THEN
+                    RAISE EXCEPTION 'Regra de negocio violada (RN06): participante com % anos nao atende a classificacao etaria minima de % anos do evento artistico %.',
+                        v_idade, v_classif, NEW.cod_evento;
+                END IF;
+            END IF;
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_inscricao ON inscreve;
+CREATE TRIGGER trg_validar_inscricao
+BEFORE INSERT OR UPDATE ON inscreve
+FOR EACH ROW EXECUTE FUNCTION fn_validar_inscricao();
+
+CREATE OR REPLACE FUNCTION fn_atualizar_total_inscritos()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_cod INTEGER;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        v_cod := OLD.cod_evento;
+    ELSE
+        v_cod := NEW.cod_evento;
+    END IF;
+
+    UPDATE evento
+       SET total_inscritos = (
+           SELECT COUNT(*)
+             FROM inscreve
+            WHERE cod_evento = v_cod
+              AND status_pagamento <> 'CANCELADO'
+       )
+     WHERE cod_evento = v_cod;
+
+    -- Se houve troca de evento em um UPDATE, recalcula o evento antigo tambem
+    IF TG_OP = 'UPDATE' AND OLD.cod_evento <> NEW.cod_evento THEN
+        UPDATE evento
+           SET total_inscritos = (
+               SELECT COUNT(*)
+                 FROM inscreve
+                WHERE cod_evento = OLD.cod_evento
+                  AND status_pagamento <> 'CANCELADO'
+           )
+         WHERE cod_evento = OLD.cod_evento;
+    END IF;
+
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_atualizar_total_inscritos ON inscreve;
+CREATE TRIGGER trg_atualizar_total_inscritos
+AFTER INSERT OR UPDATE OR DELETE ON inscreve
+FOR EACH ROW EXECUTE FUNCTION fn_atualizar_total_inscritos();
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 6: Participacao em atividade exige inscricao previa confirmada no evento
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_participacao()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_status VARCHAR(15);
+BEGIN
+    SELECT status_pagamento INTO v_status
+      FROM inscreve
+     WHERE cod_evento = NEW.cod_evento
+       AND cpf_participante = NEW.cpf_participante;
+
+    IF v_status IS NULL THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN07): participante % nao possui inscricao previa no evento %.',
+            NEW.cpf_participante, NEW.cod_evento;
+    END IF;
+
+    IF v_status NOT IN ('PAGO', 'ISENTO') THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN07): inscricao do participante % no evento % esta com status %, exigindo PAGO ou ISENTO para participar da atividade.',
+            NEW.cpf_participante, NEW.cod_evento, v_status;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_participacao ON participa;
+CREATE TRIGGER trg_validar_participacao
+BEFORE INSERT OR UPDATE ON participa
+FOR EACH ROW EXECUTE FUNCTION fn_validar_participacao();
+
+-- -----------------------------------------------------------------------------
+-- GATILHO 7: Emissao de certificado exige presenca confirmada ('S') em PARTICIPA
+--            (a existencia da participacao e unicidade 1:1 ja sao garantidas pela PK/FK)
+-- -----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION fn_validar_certificado()
+RETURNS TRIGGER AS $$
+DECLARE
+    v_presenca CHAR(1);
+BEGIN
+    SELECT presenca INTO v_presenca
+      FROM participa
+     WHERE cod_evento = NEW.cod_evento
+       AND num_atividade = NEW.num_atividade
+       AND cpf_participante = NEW.cpf_participante;
+
+    IF v_presenca IS DISTINCT FROM 'S' THEN
+        RAISE EXCEPTION 'Regra de negocio violada (RN08): certificado bloqueado - participante % nao possui presenca confirmada na atividade % do evento %.',
+            NEW.cpf_participante, NEW.num_atividade, NEW.cod_evento;
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validar_certificado ON certificado;
+CREATE TRIGGER trg_validar_certificado
+BEFORE INSERT OR UPDATE ON certificado
+FOR EACH ROW EXECUTE FUNCTION fn_validar_certificado();
+\end{lstlisting}
+
+\begin{tcolorbox}[enhanced, colback=okBg, colframe=okBorder, leftrule=3pt, arc=2pt, top=5pt, bottom=5pt]
+\footnotesize
+\textbf{Saída do SGBD (PostgreSQL 17 / Supabase --- migração \texttt{create\_stagedb\_triggers}):}\\
+\texttt{CREATE FUNCTION} e \texttt{CREATE TRIGGER} executados com sucesso para os 7 gatilhos (\texttt{"success": true}).
+\end{tcolorbox}
+
+\subsection{Comprovação Funcional --- Testes Reais de Bloqueio dos 7 Gatilhos}
+
+Para validar cada gatilho em execução real no PostgreSQL 17, rodou-se a bateria de violações controladas do script \texttt{04\_teste\_triggers.sql}. Todas as 7 tentativas inválidas foram interceptadas e bloqueadas com suas respectivas mensagens de negócio:
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}L{2.2cm}Y@{}}
+\toprule
+\textbf{Teste Executado} & \textbf{Resultado} & \textbf{Mensagem Real Retornada pelo PostgreSQL 17} \\
+\midrule
+\textbf{Gatilho 1 (Vagas > Capacidade)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN01): vagas\_totais (999) excede a capacidade maxima (300) do local escolhido.} \\
+\textbf{Gatilho 2 (Disjuncao PF/PJ)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN02): id\_organizador 1 ja esta vinculado a uma Pessoa Fisica.} \\
+\textbf{Gatilho 3 (Subclasse x Tipo)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN03): evento 11 e do tipo ACADEMICO, nao pode ser inserido na subclasse ESPORTIVO.} \\
+\textbf{Gatilho 4 (Data Atividade)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN04): data da atividade (2026-08-25) fora do periodo do evento (2026-08-10 a 2026-08-12).} \\
+\textbf{Gatilho 5 (Classificacao Etaria 18+)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN06): participante com 16 anos nao atende a classificacao etaria minima de 18 anos do evento artistico 3.} \\
+\textbf{Gatilho 6 (Participacao sem Pgto)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN07): inscricao do participante 10020030007 no evento 11 esta com status PENDENTE, exigindo PAGO ou ISENTO para participar da atividade.} \\
+\textbf{Gatilho 7 (Certificado Presenca=N)} & \textcolor{okBorder}{\textbf{BLOQUEADO (OK)}} & \texttt{\scriptsize Regra de negocio violada (RN08): certificado bloqueado - participante 10020030003 nao possui presenca confirmada na atividade 2 do evento 11.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+% ETAPA 4 - POVOAMENTO DO BANCO DE DADOS
+% =============================================================================
+\clearpage
+\section{Etapa 4 --- Povoamento do Banco de Dados (Mínimo 5 Registros por Tabela)}
+
+O script \texttt{03\_povoamento.sql} povoa todas as 15 tabelas com dados coerentes de eventos em Belo Horizonte/CEFET-MG, garantindo \textbf{no mínimo 5 registros em cada tabela} (total de \textbf{152 registros}). Durante o povoamento, os gatilhos atuam automaticamente: nos eventos gratuitos (como o evento 12), inscrições inseridas com status \texttt{PENDENTE} são convertidas automaticamente para \texttt{ISENTO}, e \texttt{evento.total\_inscritos} é atualizado em tempo real desconsiderando inscrições com status \texttt{CANCELADO}.
+
+\begin{lstlisting}[style=sqlstyle]
+-- =============================================================================
+-- Stage DB - Etapa 4: Povoamento do Banco de Dados
+-- Minimo exigido: >= 5 registros em CADA uma das 15 tabelas
+-- =============================================================================
+
+-- 1. ORGANIZADOR (10 registros: 1..5 Pessoa Fisica, 6..10 Pessoa Juridica)
+INSERT INTO organizador (id_organizador, email, telefone) VALUES
+(1,  'ana.souza@eventosbh.com.br',       '(31) 99111-1001'),
+(2,  'bruno.lima@produtoracultural.br',  '(31) 99222-2002'),
+(3,  'carla.mendes@esportemg.org.br',    '(31) 99333-3003'),
+(4,  'diego.ferreira@acadcefet.edu.br',  '(31) 99444-4004'),
+(5,  'elena.rocha@palcominas.com.br',    '(31) 99555-5005'),
+(6,  'contato@horizonteproducoes.com.br','(31) 3222-6006'),
+(7,  'eventos@federacaomgesportes.org',  '(31) 3222-7007'),
+(8,  'diretoria@institutotecmg.edu.br',  '(31) 3222-8008'),
+(9,  'producao@artesgerais.com.br',      '(31) 3222-9009'),
+(10, 'gestao@expominasfeiras.com.br',    '(31) 3222-1010');
+SELECT setval(pg_get_serial_sequence('organizador', 'id_organizador'), 10);
+
+-- 2. PESSOA_FISICA (5 registros)
+INSERT INTO pessoa_fisica (cpf, nome, id_organizador) VALUES
+('11122233301', 'Ana Beatriz Souza',        1),
+('22233344402', 'Bruno Henrique Lima',      2),
+('33344455503', 'Carla Cristina Mendes',    3),
+('44455566604', 'Diego Augusto Ferreira',   4),
+('55566677705', 'Elena Martins Rocha',      5);
+
+-- 3. PESSOA_JURIDICA (5 registros)
+INSERT INTO pessoa_juridica (cnpj, razao_social, id_organizador) VALUES
+('12345678000101', 'Horizonte Producoes Culturais Ltda',    6),
+('23456789000102', 'Federacao Mineira de Esportes Amadores',7),
+('34567890000103', 'Instituto de Tecnologia de Minas Gerais',8),
+('45678901000104', 'Artes Gerais Entretenimento S.A.',      9),
+('56789012000105', 'ExpoMinas Feiras e Congressos Ltda',   10);
+
+-- 4. LOCAL_EVENTO (6 registros)
+INSERT INTO local_evento (cod_local, nome_local, capacidade_max, rua, numero, bairro, cidade) VALUES
+(1, 'Auditorio Principal CEFET-MG',  450, 'Av. Amazonas',              '7675', 'Nova Gameleira', 'Belo Horizonte'),
+(2, 'Teatro Palacio das Artes',     1200, 'Av. Afonso Pena',           '1537', 'Centro',         'Belo Horizonte'),
+(3, 'Ginasio Poliesportivo Pampulha',800, 'Av. Presidente Carlos Luz', '4200', 'Pampulha',       'Belo Horizonte'),
+(4, 'Centro de Convencoes Expominas',3000,'Av. Amazonas',              '6200', 'Gameleira',      'Belo Horizonte'),
+(5, 'Espaco Cultural Savassi',       300, 'Rua Pernambuco',            '1020', 'Savassi',        'Belo Horizonte'),
+(6, 'Parque Municipal Arena Aberta', 1500,'Av. Afonso Pena',           '1377', 'Centro',         'Belo Horizonte');
+SELECT setval(pg_get_serial_sequence('local_evento', 'cod_local'), 6);
+
+-- 5. EVENTO (20 registros: 5 ARTISTICO, 5 ESPORTIVO, 5 ACADEMICO, 5 OUTROS)
+INSERT INTO evento (cod_evento, titulo, data_inicio, data_fim, vagas_totais, valor_inscricao, tipo_evento, id_organizador, cod_local) VALUES
+-- 5 Eventos Artisticos (1..5)
+(1,  'Festival de Jazz de Inverno BH',       '2026-07-10', '2026-07-12', 400, 120.00, 'ARTISTICO', 6, 2),
+(2,  'Mostra de Teatro Contemporaneo',       '2026-08-05', '2026-08-07', 250,  60.00, 'ARTISTICO', 2, 5),
+(3,  'Noite do Rock Independente 18+',       '2026-08-22', '2026-08-22', 300,  80.00, 'ARTISTICO', 9, 5),
+(4,  'Sarau de Poesia e Musica Acustica',    '2026-09-04', '2026-09-05', 200,   0.00, 'ARTISTICO', 5, 5),
+(5,  'Orquestra Sinfonica no Parque',        '2026-09-19', '2026-09-20',1000,   0.00, 'ARTISTICO', 1, 6),
+-- 5 Eventos Esportivos (6..10)
+(6,  'Copa Universitaria de Futsal MG',      '2026-07-18', '2026-07-20', 500,  45.00, 'ESPORTIVO', 7, 3),
+(7,  'Torneio Aberto de Xadrez Rapido',      '2026-08-14', '2026-08-15', 180,  30.00, 'ESPORTIVO', 3, 1),
+(8,  'Circuito Mineiro de Volei de Quadra',  '2026-09-11', '2026-09-13', 600,  50.00, 'ESPORTIVO', 7, 3),
+(9,  'Corrida Noturna da Pampulha 10K',      '2026-10-03', '2026-10-03',1200,  90.00, 'ESPORTIVO', 3, 6),
+(10, 'Campeonato Intercursos de Tenis Mesa', '2026-10-16', '2026-10-17', 200,   0.00, 'ESPORTIVO', 1, 3),
+-- 5 Eventos Academicos (11..15)
+(11, 'Simposio Mineiro de Banco de Dados',   '2026-08-10', '2026-08-12', 400,  75.00, 'ACADEMICO', 8, 1),
+(12, 'Semana de Engenharia de Computacao',   '2026-09-21', '2026-09-25', 450,   0.00, 'ACADEMICO', 4, 1),
+(13, 'Congresso de Inteligencia Artificial', '2026-10-07', '2026-10-09', 800, 150.00, 'ACADEMICO', 8, 4),
+(14, 'Coloquio de Sistemas Distribuidos',    '2026-10-20', '2026-10-21', 300,  40.00, 'ACADEMICO', 4, 1),
+(15, 'Encontro de Iniciacao Cientifica MG',  '2026-11-04', '2026-11-06', 420,   0.00, 'ACADEMICO', 8, 1),
+-- 5 Eventos Outros (16..20)
+(16, 'Feira de Profissoes e Carreiras Tech', '2026-08-28', '2026-08-29',1500,   0.00, 'OUTROS',   10, 4),
+(17, 'Encontro Beneficente Solidario BH',    '2026-09-26', '2026-09-26', 600,  25.00, 'OUTROS',    1, 6),
+(18, 'Expo Startups e Inovacao Minas',       '2026-10-12', '2026-10-14',2000, 110.00, 'OUTROS',   10, 4),
+(19, 'Feira de Economia Criativa e Design',  '2026-10-30', '2026-11-01', 300,   0.00, 'OUTROS',    6, 5),
+(20, 'Encontro de Comunidades Open Source',  '2026-11-14', '2026-11-15', 350,   0.00, 'OUTROS',    4, 1);
+SELECT setval(pg_get_serial_sequence('evento', 'cod_evento'), 20);
+
+-- 6. EVENTO_ARTISTICO (5 registros)
+INSERT INTO evento_artistico (cod_evento, classificacao_etaria, genero_artistico) VALUES
+(1, 12, 'Jazz Instrumental'),
+(2, 14, 'Teatro Contemporaneo'),
+(3, 18, 'Rock Alternativo'),
+(4,  0, 'Poesia e MPB Acustica'),
+(5,  0, 'Musica Erudita Sinfonica');
+
+-- 7. EVENTO_ESPORTIVO (5 registros)
+INSERT INTO evento_esportivo (cod_evento, modalidade, categoria) VALUES
+(6,  'Futsal',        'Universitario Masculino e Feminino'),
+(7,  'Xadrez Rapido', 'Absoluto Aberto'),
+(8,  'Voleibol',      'Adulto Estadual'),
+(9,  'Atletismo 10K', 'Geral Amador'),
+(10, 'Tenis de Mesa', 'Estudantil Intercursos');
+
+-- 8. EVENTO_ACADEMICO (5 registros)
+INSERT INTO evento_academico (cod_evento, area_conhecimento, carga_horaria) VALUES
+(11, 'Sistemas de Banco de Dados',       24),
+(12, 'Engenharia de Computacao',         40),
+(13, 'Inteligencia Artificial e Dados',  30),
+(14, 'Sistemas Distribuidos e Redes',    16),
+(15, 'Pesquisa Cientifica Multidisciplinar', 20);
+
+-- 9. EVENTO_OUTROS (5 registros)
+INSERT INTO evento_outros (cod_evento, descricao_tipo) VALUES
+(16, 'Feira de Estagios, Trainees e Orientacao de Carreira'),
+(17, 'Acao Beneficente com Arrecadacao de Alimentos'),
+(18, 'Exposicao Corporativa de Startups e Investidores'),
+(19, 'Feira de Artesanato, Design e Empreendedorismo Local'),
+(20, 'Encontro Comunitario de Software Livre e Colaboracao');
+
+-- 10. CATALOGO_ATIVIDADE (10 registros - reutilizaveis em multiplos eventos)
+INSERT INTO catalogo_atividade (cod_catalogo, nome_atividade, descricao) VALUES
+(1,  'Palestra de Abertura',             'Conferencia inaugural com convidados principais do evento.'),
+(2,  'Minicurso de SQL e Modelagem',     'Oficina pratica de modelagem conceitual, normalizacao e PostgreSQL.'),
+(3,  'Mesa-Redonda com Especialistas',   'Debate mediado sobre tendencias e desafios praticos da area.'),
+(4,  'Sessao de Apresentacao de Artigos','Exposicao oral de pesquisas cientificas selecionadas.'),
+(5,  'Show Musical Principal',           'Apresentacao principal no palco central com banda completa.'),
+(6,  'Oficina de Expressao Cenica',      'Atividade pratica de dramaturgia e improvisacao teatral.'),
+(7,  'Fase Classificatoria em Grupos',   'Rodada inicial de partidas eliminatorias e pontuacao.'),
+(8,  'Final e Cerimonia de Premiacao',   'Disputa decisiva seguida de entrega de trofeus e medalhas.'),
+(9,  'Workshop de Carreira e Portfolio', 'Orientacao pratica sobre curriculo, GitHub e entrevistas tecnicas.'),
+(10, 'Painel de Startups e Pitch',       'Apresentacao relampago de projetos inovadores para banca avaliadora.');
+SELECT setval(pg_get_serial_sequence('catalogo_atividade', 'cod_catalogo'), 10);
+
+-- 11. ATIVIDADE (18 registros em multiplos eventos, reutilizando itens do catalogo)
+INSERT INTO atividade (cod_evento, num_atividade, data_atividade, sala_espaco, hora_inicio, hora_fim, cod_catalogo) VALUES
+-- Evento 1 (Festival de Jazz)
+(1,  1, '2026-07-10', 'Palco Principal',   '19:00', '20:30', 1),
+(1,  2, '2026-07-11', 'Palco Principal',   '20:00', '22:30', 5),
+-- Evento 2 (Teatro)
+(2,  1, '2026-08-05', 'Sala Cenica A',     '14:00', '17:00', 6),
+-- Evento 3 (Rock 18+)
+(3,  1, '2026-08-22', 'Arena Savassi',     '21:00', '23:45', 5),
+-- Evento 6 (Copa de Futsal)
+(6,  1, '2026-07-18', 'Quadra Central',    '09:00', '12:00', 7),
+(6,  2, '2026-07-20', 'Quadra Central',    '15:00', '18:00', 8),
+-- Evento 7 (Xadrez)
+(7,  1, '2026-08-14', 'Salao Nobre',       '10:00', '13:00', 7),
+(7,  2, '2026-08-15', 'Salao Nobre',       '14:00', '17:00', 8),
+-- Evento 11 (Simposio de BD)
+(11, 1, '2026-08-10', 'Auditorio A',       '09:00', '11:00', 1),
+(11, 2, '2026-08-11', 'Lab Informatica 03','14:00', '18:00', 2),
+(11, 3, '2026-08-12', 'Auditorio A',       '10:00', '12:00', 3),
+-- Evento 12 (Semana Eng. Computacao)
+(12, 1, '2026-09-21', 'Auditorio Principal','08:30','10:30', 1),
+(12, 2, '2026-09-22', 'Lab Informatica 01','13:30', '17:30', 2),
+(12, 3, '2026-09-24', 'Sala 204',          '15:00', '17:00', 9),
+-- Evento 13 (Congresso de IA)
+(13, 1, '2026-10-07', 'Pavilhao 1',        '09:30', '11:30', 1),
+(13, 2, '2026-10-08', 'Sala Conferencia B','14:00', '17:00', 4),
+-- Evento 16 (Feira de Profissoes)
+(16, 1, '2026-08-28', 'Pavilhao 2',        '10:00', '12:00', 9),
+-- Evento 18 (Expo Startups)
+(18, 1, '2026-10-13', 'Arena Inovacao',    '16:00', '19:00', 10);
+
+-- 12. PARTICIPANTE (10 registros - inclui menor de idade CPF ...010 para testar RN06!)
+INSERT INTO participante (cpf, nome, email, data_nascimento) VALUES
+('10020030001', 'Caio Cesar Nascimento',   'caio.nascimento@aluno.cefetmg.br',  '2004-05-12'),
+('10020030002', 'Gabriel Massensine',      'gabriel.massensine@aluno.cefetmg.br','2004-08-20'),
+('10020030003', 'Vitor de Oliveira Silva', 'vitor.oliveira@aluno.cefetmg.br',   '2003-11-03'),
+('10020030004', 'Mariana Costa Almeida',   'mariana.almeida@gmail.com',         '2001-02-18'),
+('10020030005', 'Lucas Eduardo Pereira',   'lucas.pereira@outlook.com',         '1999-09-25'),
+('10020030006', 'Fernanda Ribeiro Gomes',  'fernanda.gomes@ufmg.br',            '1996-04-30'),
+('10020030007', 'Rafael Henrique Dias',    'rafael.dias@techbh.com.br',         '1994-12-10'),
+('10020030008', 'Juliana Alves Teixeira',  'juliana.teixeira@gmail.com',        '2002-07-07'),
+('10020030009', 'Pedro Henrique Santos',   'pedro.santos@esporte.org.br',       '2000-01-15'),
+('10020030010', 'Sofia Martins Oliveira',  'sofia.oliveira@escola.mg.gov.br',   '2010-06-14');
+
+-- 13. INSCREVE (24 registros - deixa propositalmente alguns eventos sem inscritos para o LEFT OUTER JOIN!)
+--     Note que em eventos gratuitos (4, 10, 12, 16, 20), o trigger define status_pagamento = 'ISENTO' automaticamente.
+INSERT INTO inscreve (cod_evento, cpf_participante, data_inscricao, status_pagamento) VALUES
+-- Evento 1 (Jazz - R$120)
+(1,  '10020030001', '2026-06-15', 'PAGO'),
+(1,  '10020030004', '2026-06-18', 'PAGO'),
+(1,  '10020030008', '2026-06-20', 'PENDENTE'),
+-- Evento 2 (Teatro - R$60)
+(2,  '10020030004', '2026-07-20', 'PAGO'),
+(2,  '10020030008', '2026-07-22', 'PAGO'),
+-- Evento 3 (Rock 18+ - R$80)
+(3,  '10020030005', '2026-08-01', 'PAGO'),
+(3,  '10020030007', '2026-08-02', 'PAGO'),
+-- Evento 6 (Futsal - R$45)
+(6,  '10020030002', '2026-07-01', 'PAGO'),
+(6,  '10020030009', '2026-07-02', 'PAGO'),
+-- Evento 7 (Xadrez - R$30)
+(7,  '10020030003', '2026-08-01', 'PAGO'),
+(7,  '10020030010', '2026-08-03', 'PAGO'),
+-- Evento 11 (Simposio BD - R$75) -> 5 inscritos ativos!
+(11, '10020030001', '2026-07-15', 'PAGO'),
+(11, '10020030002', '2026-07-16', 'PAGO'),
+(11, '10020030003', '2026-07-17', 'PAGO'),
+(11, '10020030006', '2026-07-18', 'PAGO'),
+(11, '10020030007', '2026-07-19', 'PENDENTE'),
+-- Evento 12 (Semana Eng. Comp - Gratuito -> vira ISENTO pelo trigger!)
+(12, '10020030001', '2026-09-01', 'PENDENTE'),
+(12, '10020030002', '2026-09-02', 'PENDENTE'),
+(12, '10020030003', '2026-09-03', 'PENDENTE'),
+(12, '10020030004', '2026-09-05', 'CANCELADO'),
+-- Evento 13 (Congresso IA - R$150)
+(13, '10020030006', '2026-09-15', 'PAGO'),
+(13, '10020030007', '2026-09-16', 'PAGO'),
+-- Evento 16 (Feira Profissoes - Gratuito -> ISENTO)
+(16, '10020030001', '2026-08-10', 'ISENTO'),
+-- Evento 18 (Expo Startups - R$110)
+(18, '10020030005', '2026-09-25', 'PAGO');
+
+-- 14. PARTICIPA (16 registros - apenas inscritos PAGO ou ISENTO; alguns com presenca='N')
+INSERT INTO participa (cod_evento, num_atividade, cpf_participante, papel, presenca) VALUES
+(1,  1, '10020030001', 'OUVINTE',     'S'),
+(1,  2, '10020030004', 'OUVINTE',     'S'),
+(2,  1, '10020030008', 'ARTISTA',     'S'),
+(3,  1, '10020030005', 'OUVINTE',     'N'),
+(6,  1, '10020030002', 'COMPETIDOR',  'S'),
+(6,  2, '10020030009', 'COMPETIDOR',  'S'),
+(7,  1, '10020030003', 'COMPETIDOR',  'S'),
+(7,  2, '10020030010', 'COMPETIDOR',  'N'),
+(11, 1, '10020030001', 'OUVINTE',     'S'),
+(11, 2, '10020030001', 'OUVINTE',     'S'),
+(11, 2, '10020030002', 'OUVINTE',     'S'),
+(11, 2, '10020030003', 'OUVINTE',     'N'),
+(11, 3, '10020030006', 'PALESTRANTE', 'S'),
+(12, 2, '10020030002', 'MEDIADOR',    'S'),
+(13, 2, '10020030006', 'PALESTRANTE', 'S'),
+(18, 1, '10020030005', 'PALESTRANTE', 'S');
+
+-- 15. CERTIFICADO (8 registros - somente para participacoes com presenca = 'S')
+INSERT INTO certificado (cod_evento, num_atividade, cpf_participante, cod_validacao, data_emissao, carga_horaria) VALUES
+(1,  1, '10020030001', 'STG-2026-0001-JAZZ', '2026-07-13', 1.50),
+(2,  1, '10020030008', 'STG-2026-0002-TEAT', '2026-08-08', 3.00),
+(6,  2, '10020030009', 'STG-2026-0003-FUTS', '2026-07-21', 3.00),
+(11, 1, '10020030001', 'STG-2026-0004-SBDA', '2026-08-13', 2.00),
+(11, 2, '10020030001', 'STG-2026-0005-SBDM', '2026-08-13', 4.00),
+(11, 2, '10020030002', 'STG-2026-0006-SBDM', '2026-08-13', 4.00),
+(11, 3, '10020030006', 'STG-2026-0007-SBDP', '2026-08-13', 2.00),
+(12, 2, '10020030002', 'STG-2026-0008-SECM', '2026-09-26', 4.00);
+\end{lstlisting}
+
+\subsection{Saída Real da Verificação de Povoamento e Disparo do Gatilho Derivado}
+
+\begin{minipage}[t]{0.44\textwidth}
+\textbf{\small Contagem nas 15 tabelas (\texttt{SELECT COUNT(*)}):}
+\vspace{4pt}
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l r c@{}}
+\toprule
+\textbf{Tabela} & \textbf{Reg.} & \textbf{Status} \\
+\midrule
+\texttt{atividade} & 18 & OK ($\ge 5$) \\
+\texttt{catalogo\_atividade} & 10 & OK ($\ge 5$) \\
+\texttt{certificado} & 8 & OK ($\ge 5$) \\
+\texttt{evento} & 20 & OK ($\ge 5$) \\
+\texttt{evento\_academico} & 5 & OK ($\ge 5$) \\
+\texttt{evento\_artistico} & 5 & OK ($\ge 5$) \\
+\texttt{evento\_esportivo} & 5 & OK ($\ge 5$) \\
+\texttt{evento\_outros} & 5 & OK ($\ge 5$) \\
+\texttt{inscreve} & 24 & OK ($\ge 5$) \\
+\texttt{local\_evento} & 6 & OK ($\ge 5$) \\
+\texttt{organizador} & 10 & OK ($\ge 5$) \\
+\texttt{participa} & 16 & OK ($\ge 5$) \\
+\texttt{participante} & 10 & OK ($\ge 5$) \\
+\texttt{pessoa\_fisica} & 5 & OK ($\ge 5$) \\
+\texttt{pessoa\_juridica} & 5 & OK ($\ge 5$) \\
+\midrule
+\textbf{Total geral} & \textbf{152} & \textbf{15/15 OK} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.53\textwidth}
+\textbf{\small \texttt{EVENTO.total\_inscritos} calculado via Trigger:}
+\vspace{4pt}
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}r Y r r@{}}
+\toprule
+\textbf{Cód} & \textbf{Evento} & \textbf{Taxa} & \textbf{Insc.} \\
+\midrule
+1 & Festival de Jazz de Inverno BH & 120.00 & 3 \\
+2 & Mostra de Teatro Contemporaneo & 60.00 & 2 \\
+3 & Noite do Rock Independente 18+ & 80.00 & 2 \\
+6 & Copa Universitaria de Futsal MG & 45.00 & 2 \\
+7 & Torneio Aberto de Xadrez Rapido & 30.00 & 2 \\
+11 & Simposio Mineiro de Banco de Dados & 75.00 & 5 \\
+12 & Semana de Engenharia de Computacao & 0.00 & 3 \\
+13 & Congresso de Inteligencia Artificial & 150.00 & 2 \\
+16 & Feira de Profissoes e Carreiras Tech & 0.00 & 1 \\
+18 & Expo Startups e Inovacao Minas & 110.00 & 1 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{4pt}
+\footnotesize\color{mutedText}Nota: os demais 10 eventos permanecem propositalmente com \texttt{total\_inscritos = 0} para demonstrar claramente o efeito da junção externa (\texttt{LEFT OUTER JOIN}) no Relatório 2. No evento 12 (gratuito), das 4 linhas em \texttt{inscreve}, 3 viraram \texttt{ISENTO} e 1 está \texttt{CANCELADO}, resultando em \texttt{total\_inscritos = 3}.
+\end{minipage}
+
+% =============================================================================
+% ETAPA 5 - SISTEMA WEB E 5 RELATORIOS SQL OBRIGATORIOS
+% =============================================================================
+\clearpage
+\section{Etapa 5 --- Sistema de Informação Web e Relatórios SQL}
+
+\subsection{Arquitetura da Aplicação Web (\texttt{StageDB\_Sistema})}
+
+Foi desenvolvido um Sistema de Informação Web completo em \textbf{Node.js (Express + driver \texttt{pg})} conectado diretamente ao banco PostgreSQL 17 no Supabase, com interface front-end limpa em \textbf{HTML5, CSS3 e JavaScript} (sem necessidade de build externo):
+
+\begin{itemize}[leftmargin=1.3em, itemsep=2.5pt]
+  \item \textbf{CRUD Completo nas 15 Tabelas (Item 5.a):} o servidor \texttt{server.js} expõe rotas REST parametrizadas (\texttt{GET}, \texttt{POST}, \texttt{PUT}, \texttt{DELETE} em \texttt{/api/tabelas/:tabela}) com suporte tanto a chaves primárias simples quanto compostas (\texttt{atividade}, \texttt{inscreve}, \texttt{participa}, \texttt{certificado}), formulários dinâmicos com caixas de seleção populadas pelas chaves estrangeiras, exibição da última instrução SQL executada e apresentação na tela das mensagens de erro retornadas pelos 7 gatilhos PL/pgSQL quando uma regra de negócio é violada.
+  \item \textbf{Relatórios SQL Interativos (Item 5.b):} o endpoint \texttt{/api/relatorios/:id} (\texttt{1} a \texttt{5}) executa diretamente no PostgreSQL as cinco sentenças SQL obrigatórias, exibindo no navegador tanto o código SQL completo quanto a tabela de resultados em tempo real.
+  \item \textbf{Execução local:} basta configurar \texttt{DATABASE\_URL} no arquivo \texttt{.env} (conforme \texttt{.env.example}), executar \texttt{npm install} e \texttt{npm start}, acessando \texttt{http://localhost:3000}.
+\end{itemize}
+
+\subsection{Os 5 Relatórios SQL Obrigatórios e Suas Saídas Reais (PostgreSQL 17)}
+
+% --- RELATORIO 1 ---
+\subsubsection{Relatório 1 --- Junção Interna (\texttt{INNER JOIN} de 4 tabelas)}
+Lista a programação completa de atividades agendadas nos eventos, integrando \texttt{evento}, \texttt{local\_evento}, \texttt{atividade} e \texttt{catalogo\_atividade}:
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    e.cod_evento,
+    e.titulo            AS evento,
+    e.tipo_evento,
+    l.nome_local        AS local,
+    a.num_atividade,
+    c.nome_atividade    AS atividade_catalogo,
+    a.data_atividade,
+    a.sala_espaco,
+    a.hora_inicio,
+    a.hora_fim
+FROM evento e
+INNER JOIN local_evento l       ON l.cod_local    = e.cod_local
+INNER JOIN atividade a          ON a.cod_evento   = e.cod_evento
+INNER JOIN catalogo_atividade c ON c.cod_catalogo = a.cod_catalogo
+ORDER BY e.data_inicio, a.data_atividade, a.hora_inicio;
+\end{lstlisting}
+
+\begin{center}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}r p{2.8cm} l p{2.5cm} r p{2.5cm} l p{1.9cm} l@{}}
+\toprule
+\textbf{Ev} & \textbf{Evento} & \textbf{Tipo} & \textbf{Local} & \textbf{N\textsuperscript{o}} & \textbf{Atividade (Catálogo)} & \textbf{Data} & \textbf{Sala} & \textbf{Horário} \\
+\midrule
+\endhead
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Teatro Palacio das Artes & 1 & Palestra de Abertura & 2026-07-10 & Palco Principal & 19:00--20:30 \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Teatro Palacio das Artes & 2 & Show Musical Principal & 2026-07-11 & Palco Principal & 20:00--22:30 \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Ginasio Poliesportivo Pampulha & 1 & Fase Classificatoria em Grupos & 2026-07-18 & Quadra Central & 09:00--12:00 \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Ginasio Poliesportivo Pampulha & 2 & Final e Cerimonia de Premiacao & 2026-07-20 & Quadra Central & 15:00--18:00 \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Espaco Cultural Savassi & 1 & Oficina de Expressao Cenica & 2026-08-05 & Sala Cenica A & 14:00--17:00 \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 1 & Palestra de Abertura & 2026-08-10 & Auditorio A & 09:00--11:00 \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 2 & Minicurso de SQL e Modelagem & 2026-08-11 & Lab Informatica 03 & 14:00--18:00 \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 3 & Mesa-Redonda com Especialistas & 2026-08-12 & Auditorio A & 10:00--12:00 \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Auditorio Principal CEFET-MG & 1 & Fase Classificatoria em Grupos & 2026-08-14 & Salao Nobre & 10:00--13:00 \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Auditorio Principal CEFET-MG & 2 & Final e Cerimonia de Premiacao & 2026-08-15 & Salao Nobre & 14:00--17:00 \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Espaco Cultural Savassi & 1 & Show Musical Principal & 2026-08-22 & Arena Savassi & 21:00--23:45 \\
+16 & Feira de Profissoes e Carreiras Tech & OUTROS & Centro de Convencoes Expominas & 1 & Workshop de Carreira e Portfolio & 2026-08-28 & Pavilhao 2 & 10:00--12:00 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 1 & Palestra de Abertura & 2026-09-21 & Auditorio Principal & 08:30--10:30 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 2 & Minicurso de SQL e Modelagem & 2026-09-22 & Lab Informatica 01 & 13:30--17:30 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 3 & Workshop de Carreira e Portfolio & 2026-09-24 & Sala 204 & 15:00--17:00 \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Centro de Convencoes Expominas & 1 & Palestra de Abertura & 2026-10-07 & Pavilhao 1 & 09:30--11:30 \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Centro de Convencoes Expominas & 2 & Sessao de Apresentacao de Artigos & 2026-10-08 & Sala Conferencia B & 14:00--17:00 \\
+18 & Expo Startups e Inovacao Minas & OUTROS & Centro de Convencoes Expominas & 1 & Painel de Startups e Pitch & 2026-10-13 & Arena Inovacao & 16:00--19:00 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% --- RELATORIO 2 ---
+\subsubsection{Relatório 2 --- Junção Externa (\texttt{LEFT OUTER JOIN} de 4 tabelas)}
+Lista todos os 20 eventos cadastrados e suas inscrições, preservando inclusive os 10 eventos que ainda não possuem nenhum inscrito (colunas \textit{NULL} à direita):
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    e.cod_evento,
+    e.titulo            AS evento,
+    e.tipo_evento,
+    l.nome_local        AS local,
+    e.vagas_totais,
+    e.valor_inscricao,
+    p.nome              AS participante,
+    i.data_inscricao,
+    i.status_pagamento
+FROM evento e
+INNER JOIN local_evento l      ON l.cod_local        = e.cod_local
+LEFT OUTER JOIN inscreve i     ON i.cod_evento       = e.cod_evento
+LEFT OUTER JOIN participante p ON p.cpf              = i.cpf_participante
+ORDER BY e.cod_evento, i.data_inscricao NULLS LAST;
+\end{lstlisting}
+
+\begin{center}
+\tiny
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{}r p{4.8cm} l p{3.8cm} l l@{}}
+\toprule
+\textbf{Ev} & \textbf{Evento} & \textbf{Tipo} & \textbf{Participante} & \textbf{Data Inscr.} & \textbf{Status} \\
+\midrule
+\endhead
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Caio Cesar Nascimento & 2026-06-15 & PAGO \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Mariana Costa Almeida & 2026-06-18 & PAGO \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Juliana Alves Teixeira & 2026-06-20 & PENDENTE \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Mariana Costa Almeida & 2026-07-20 & PAGO \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Juliana Alves Teixeira & 2026-07-22 & PAGO \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Lucas Eduardo Pereira & 2026-08-01 & PAGO \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Rafael Henrique Dias & 2026-08-02 & PAGO \\
+4 & Sarau de Poesia e Musica Acustica & ARTISTICO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+5 & Orquestra Sinfonica no Parque & ARTISTICO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Gabriel Massensine & 2026-07-01 & PAGO \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Pedro Henrique Santos & 2026-07-02 & PAGO \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Vitor de Oliveira Silva & 2026-08-01 & PAGO \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Sofia Martins Oliveira & 2026-08-03 & PAGO \\
+8 & Circuito Mineiro de Volei de Quadra & ESPORTIVO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+9 & Corrida Noturna da Pampulha 10K & ESPORTIVO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+10 & Campeonato Intercursos de Tenis Mesa & ESPORTIVO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Caio Cesar Nascimento & 2026-07-15 & PAGO \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Gabriel Massensine & 2026-07-16 & PAGO \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Vitor de Oliveira Silva & 2026-07-17 & PAGO \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Fernanda Ribeiro Gomes & 2026-07-18 & PAGO \\
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Rafael Henrique Dias & 2026-07-19 & PENDENTE \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Caio Cesar Nascimento & 2026-09-01 & ISENTO \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Gabriel Massensine & 2026-09-02 & ISENTO \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Vitor de Oliveira Silva & 2026-09-03 & ISENTO \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Mariana Costa Almeida & 2026-09-05 & CANCELADO \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Fernanda Ribeiro Gomes & 2026-09-15 & PAGO \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Rafael Henrique Dias & 2026-09-16 & PAGO \\
+14 & Coloquio de Sistemas Distribuidos & ACADEMICO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+15 & Encontro de Iniciacao Cientifica MG & ACADEMICO & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+16 & Feira de Profissoes e Carreiras Tech & OUTROS & Caio Cesar Nascimento & 2026-08-10 & ISENTO \\
+17 & Encontro Beneficente Solidario BH & OUTROS & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+18 & Expo Startups e Inovacao Minas & OUTROS & Lucas Eduardo Pereira & 2026-09-25 & PAGO \\
+19 & Feira de Economia Criativa e Design & OUTROS & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+20 & Encontro de Comunidades Open Source & OUTROS & \textit{NULL} & \textit{NULL} & \textit{NULL} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% --- RELATORIO 3 ---
+\subsubsection{Relatório 3 --- Sentença de Grupo (\texttt{GROUP BY} sobre a Junção Externa anterior)}
+Agrupa os resultados do \texttt{LEFT OUTER JOIN} do Relatório 2 por evento, computando inscritos ativos, inscritos pagos, taxa de ocupação (\%) e receita confirmada em reais:
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    e.cod_evento,
+    e.titulo                                                             AS evento,
+    e.tipo_evento,
+    l.nome_local                                                         AS local,
+    e.vagas_totais,
+    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
+    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento = 'PAGO')       AS inscritos_pagos,
+    ROUND(
+        100.0 * COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO')
+        / e.vagas_totais, 2
+    )                                                                    AS ocupacao_pct,
+    COALESCE(
+        SUM(CASE WHEN i.status_pagamento = 'PAGO' THEN e.valor_inscricao ELSE 0.00 END),
+        0.00
+    )                                                                    AS receita_confirmada
+FROM evento e
+INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
+LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, e.vagas_totais, e.valor_inscricao
+ORDER BY inscritos_ativos DESC, receita_confirmada DESC, e.cod_evento;
+\end{lstlisting}
+
+\begin{center}
+\tiny
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}r p{3.4cm} l p{3.0cm} r r r r r@{}}
+\toprule
+\textbf{Ev} & \textbf{Evento} & \textbf{Tipo} & \textbf{Local} & \textbf{Vagas} & \textbf{Ativos} & \textbf{Pagos} & \textbf{Ocup.} & \textbf{Receita (R\$)} \\
+\midrule
+\endhead
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 400 & 5 & 4 & 1.25\% & 300.00 \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Teatro Palacio das Artes & 400 & 3 & 2 & 0.75\% & 240.00 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 450 & 3 & 0 & 0.67\% & 0.00 \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Centro de Convencoes Expominas & 800 & 2 & 2 & 0.25\% & 300.00 \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Espaco Cultural Savassi & 300 & 2 & 2 & 0.67\% & 160.00 \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Espaco Cultural Savassi & 250 & 2 & 2 & 0.80\% & 120.00 \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Ginasio Poliesportivo Pampulha & 500 & 2 & 2 & 0.40\% & 90.00 \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Auditorio Principal CEFET-MG & 180 & 2 & 2 & 1.11\% & 60.00 \\
+18 & Expo Startups e Inovacao Minas & OUTROS & Centro de Convencoes Expominas & 2000 & 1 & 1 & 0.05\% & 110.00 \\
+16 & Feira de Profissoes e Carreiras Tech & OUTROS & Centro de Convencoes Expominas & 1500 & 1 & 0 & 0.07\% & 0.00 \\
+4 & Sarau de Poesia e Musica Acustica & ARTISTICO & Espaco Cultural Savassi & 200 & 0 & 0 & 0.00\% & 0.00 \\
+5 & Orquestra Sinfonica no Parque & ARTISTICO & Parque Municipal Arena Aberta & 1000 & 0 & 0 & 0.00\% & 0.00 \\
+8 & Circuito Mineiro de Volei de Quadra & ESPORTIVO & Ginasio Poliesportivo Pampulha & 600 & 0 & 0 & 0.00\% & 0.00 \\
+9 & Corrida Noturna da Pampulha 10K & ESPORTIVO & Parque Municipal Arena Aberta & 1200 & 0 & 0 & 0.00\% & 0.00 \\
+10 & Campeonato Intercursos de Tenis Mesa & ESPORTIVO & Ginasio Poliesportivo Pampulha & 200 & 0 & 0 & 0.00\% & 0.00 \\
+14 & Coloquio de Sistemas Distribuidos & ACADEMICO & Auditorio Principal CEFET-MG & 300 & 0 & 0 & 0.00\% & 0.00 \\
+15 & Encontro de Iniciacao Cientifica MG & ACADEMICO & Auditorio Principal CEFET-MG & 420 & 0 & 0 & 0.00\% & 0.00 \\
+17 & Encontro Beneficente Solidario BH & OUTROS & Parque Municipal Arena Aberta & 600 & 0 & 0 & 0.00\% & 0.00 \\
+19 & Feira de Economia Criativa e Design & OUTROS & Espaco Cultural Savassi & 300 & 0 & 0 & 0.00\% & 0.00 \\
+20 & Encontro de Comunidades Open Source & OUTROS & Auditorio Principal CEFET-MG & 350 & 0 & 0 & 0.00\% & 0.00 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+% --- RELATORIO 4 ---
+\subsubsection{Relatório 4 --- Cláusula \texttt{HAVING} a partir da Consulta de Grupo anterior}
+Aplica a cláusula \texttt{HAVING} sobre o agrupamento do Relatório 3 para selecionar somente os eventos com alta adesão ($\ge 2$ inscritos ativos):
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    e.cod_evento,
+    e.titulo                                                             AS evento,
+    e.tipo_evento,
+    l.nome_local                                                         AS local,
+    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
+    COALESCE(
+        SUM(CASE WHEN i.status_pagamento = 'PAGO' THEN e.valor_inscricao ELSE 0.00 END),
+        0.00
+    )                                                                    AS receita_confirmada
+FROM evento e
+INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
+LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, e.valor_inscricao
+HAVING COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') >= 2
+ORDER BY inscritos_ativos DESC, receita_confirmada DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{}r Y l L{4.2cm} r r@{}}
+\toprule
+\textbf{Ev} & \textbf{Evento} & \textbf{Tipo} & \textbf{Local} & \textbf{Insc.\ Ativos} & \textbf{Receita (R\$)} \\
+\midrule
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 5 & 300.00 \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Teatro Palacio das Artes & 3 & 240.00 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 3 & 0.00 \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Centro de Convencoes Expominas & 2 & 300.00 \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Espaco Cultural Savassi & 2 & 160.00 \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Espaco Cultural Savassi & 2 & 120.00 \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Ginasio Poliesportivo Pampulha & 2 & 90.00 \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Auditorio Principal CEFET-MG & 2 & 60.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% --- RELATORIO 5 ---
+\subsubsection{Relatório 5 --- Subconsulta Construída a partir das Consultas Anteriores}
+Combina a estrutura de \texttt{LEFT OUTER JOIN} + \texttt{GROUP BY} + \texttt{HAVING} com uma \textbf{subconsulta agregada} que calcula a média geral de inscritos ativos entre todos os 20 eventos (\texttt{1.15}), filtrando os eventos acima da média e trazendo ainda uma \textbf{subconsulta correlacionada} para contabilizar os certificados emitidos por evento:
+
+\begin{lstlisting}[style=sqlstyle]
+SELECT
+    e.cod_evento,
+    e.titulo                                                             AS evento,
+    e.tipo_evento,
+    l.nome_local                                                         AS local,
+    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
+    (
+        SELECT COUNT(*)
+          FROM certificado cert
+         WHERE cert.cod_evento = e.cod_evento
+    )                                                                    AS certificados_emitidos,
+    ROUND((
+        SELECT AVG(sub.qtd_ativos)
+          FROM (
+              SELECT COUNT(i2.cpf_participante) FILTER (WHERE i2.status_pagamento <> 'CANCELADO') AS qtd_ativos
+                FROM evento e2
+                LEFT OUTER JOIN inscreve i2 ON i2.cod_evento = e2.cod_evento
+               GROUP BY e2.cod_evento
+          ) sub
+    ), 2)                                                                AS media_geral_inscritos
+FROM evento e
+INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
+LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local
+HAVING COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') > (
+    SELECT AVG(sub.qtd_ativos)
+      FROM (
+          SELECT COUNT(i2.cpf_participante) FILTER (WHERE i2.status_pagamento <> 'CANCELADO') AS qtd_ativos
+            FROM evento e2
+            LEFT OUTER JOIN inscreve i2 ON i2.cod_evento = e2.cod_evento
+           GROUP BY e2.cod_evento
+      ) sub
+)
+ORDER BY inscritos_ativos DESC, certificados_emitidos DESC;
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{}r Y l L{3.9cm} r r r@{}}
+\toprule
+\textbf{Ev} & \textbf{Evento} & \textbf{Tipo} & \textbf{Local} & \textbf{Ativos} & \textbf{Certif.} & \textbf{Média Geral} \\
+\midrule
+11 & Simposio Mineiro de Banco de Dados & ACADEMICO & Auditorio Principal CEFET-MG & 5 & 4 & 1.15 \\
+1 & Festival de Jazz de Inverno BH & ARTISTICO & Teatro Palacio das Artes & 3 & 1 & 1.15 \\
+12 & Semana de Engenharia de Computacao & ACADEMICO & Auditorio Principal CEFET-MG & 3 & 1 & 1.15 \\
+6 & Copa Universitaria de Futsal MG & ESPORTIVO & Ginasio Poliesportivo Pampulha & 2 & 1 & 1.15 \\
+2 & Mostra de Teatro Contemporaneo & ARTISTICO & Espaco Cultural Savassi & 2 & 1 & 1.15 \\
+7 & Torneio Aberto de Xadrez Rapido & ESPORTIVO & Auditorio Principal CEFET-MG & 2 & 0 & 1.15 \\
+13 & Congresso de Inteligencia Artificial & ACADEMICO & Centro de Convencoes Expominas & 2 & 0 & 1.15 \\
+3 & Noite do Rock Independente 18+ & ARTISTICO & Espaco Cultural Savassi & 2 & 0 & 1.15 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Link do Vídeo e Roteiro de Demonstração (5 a 10 minutos)}
+
+\begin{tcolorbox}[enhanced, colback=warnBg, colframe=warnBorder, leftrule=4pt, arc=3pt, top=7pt, bottom=7pt]
+\textbf{Link do Vídeo do Sistema Web:} \texttt{[INSERIR AQUI O LINK DO VÍDEO NO YOUTUBE]}\\[4pt]
+\small \textbf{Roteiro coberto na apresentação em vídeo (~7 a 8 minutos):}
+\begin{enumerate}[leftmargin=1.4em, itemsep=1.5pt]
+  \item \textbf{Visão Geral (0:00--1:30):} apresentar o painel inicial do \textbf{Stage DB} conectado ao PostgreSQL (Supabase), destacando as 15 tabelas povoadas ($\ge 5$ registros cada, 152 no total) e as melhorias incorporadas após a apresentação do DER.
+  \item \textbf{CRUD Completo (1:30--4:00):} demonstrar Inclusão, Alteração e Remoção em tabelas de chave simples (ex.: \texttt{catalogo\_atividade} e \texttt{evento}) e de chave composta (ex.: \texttt{atividade} e \texttt{inscreve}), mostrando a atualização automática do atributo derivado \texttt{total\_inscritos} e a isenção automática em evento gratuito.
+  \item \textbf{Gatilhos PL/pgSQL ao Vivo (4:00--5:30):} disparar propositalmente na interface Web violações reais de regras de negócio (ex.: tentar inscrever a participante menor de idade Sofia no evento artístico 18+, tentar emitir certificado para participação com \texttt{presenca = 'N'} e tentar cadastrar evento com vagas acima da capacidade do local), exibindo o bloqueio imediato do PostgreSQL.
+  \item \textbf{Os 5 Relatórios SQL (5:30--7:30):} percorrer os 5 relatórios obrigatórios na aba de Relatórios, mostrando a evolução encadeada (\texttt{INNER JOIN} $\rightarrow$ \texttt{LEFT OUTER JOIN} $\rightarrow$ \texttt{GROUP BY} $\rightarrow$ \texttt{HAVING} $\rightarrow$ \texttt{Subconsulta}) e os respectivos resultados ao vivo.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}

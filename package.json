@@ -1,0 +1,14 @@
+{
+  "name": "stagedb-web",
+  "version": "1.0.0",
+  "description": "Sistema Web de Gerenciamento de Eventos (Stage DB) - BD I e LBD I - CEFET-MG",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

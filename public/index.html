@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage DB — Sistema de Gerenciamento de Eventos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">S</div>
+        <div>
+          <h1>Stage DB</h1>
+          <span>CEFET-MG · BD I / LBD I</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Visão Geral</button>
+
+        <div class="nav-section">Relatórios SQL (Etapa 5b)</div>
+        <div id="nav-reports"></div>
+
+        <div class="nav-section">Tabelas — CRUD Completo (15)</div>
+        <div id="nav-tables"></div>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Visão Geral</h2>
+          <p id="page-subtitle">Sistema Web integrado ao PostgreSQL (Supabase) com 15 tabelas e 7 gatilhos PL/pgSQL</p>
+        </div>
+        <div id="db-status" class="status-pill">Conectando...</div>
+      </header>
+
+      <div id="alert-area"></div>
+      <section id="content"></section>
+    </main>
+  </div>
+
+  <!-- Modal de Inclusao / Edicao -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Novo Registro</h3>
+        <button id="modal-close" class="btn-icon" title="Fechar">&times;</button>
+      </div>
+      <form id="crud-form">
+        <div id="form-fields" class="form-grid"></div>
+        <div id="modal-error" class="alert alert-error hidden"></div>
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" id="modal-submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

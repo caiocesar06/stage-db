@@ -1,0 +1,178 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="F0046281-BECB-53D2-BA43-5471738A8CCF" name="EVENTO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="COD_EVENTO" id="A09AD2E9-7E49-5E2B-A9E7-C103B1977ADE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TITULO" id="2381C721-9CB5-56BC-BFEF-35BC387FA352">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DATA_INICIO" id="FFF767FF-88B2-583E-8416-A7BE471CA05E">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DATA_FIM" id="616D9D48-40DE-5DE5-B016-5B04B171D876">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="VAGAS_TOTAIS" id="DC7C8EA5-D50D-5489-BA0A-1997652791E9">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="VALOR_INSCRICAO" id="CC1F56DA-AE3A-500F-998C-C7A33AE2181A">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<defaultValue>0.00</defaultValue>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TIPO_EVENTO" id="60267FBB-FE86-55BF-A50E-137E6F3241F5">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="TOTAL_INSCRITOS" id="CF157896-2ADB-500F-9BB0-A9993D5AF76F">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<defaultValue>0</defaultValue>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ID_ORGANIZADOR" id="2ADE7393-D981-52E6-B3B1-0FC4A442FDE7">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="EEE124AA-55A2-5CD7-AF5D-02F9AC371BAD" referredColumn="010D61B3-2CAC-53A8-BD01-02C55964E711"/>
+</associations>
+</Column>
+<Column name="COD_LOCAL" id="FA189947-9E3C-5FE5-A72E-901E3D35122E">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E44A99A4-CC65-5CCE-B334-52DECDECB798" referredColumn="E72B4DE3-2E37-5324-A16A-6244850EC3FE"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D19647A6-7437-521E-8650-198DDD7FF21F" name="PK_EVENTO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A09AD2E9-7E49-5E2B-A9E7-C103B1977ADE"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3A197A79-F7A2-57E1-9B54-FBE1BE6E9534" name="FK_EVENTO_ORGANIZADOR">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2ADE7393-D981-52E6-B3B1-0FC4A442FDE7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C6FF5AE1-2EBE-5838-BFAA-0BA7B1E00EAC" name="FK_EVENTO_LOCAL">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FA189947-9E3C-5FE5-A72E-901E3D35122E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_EVENTO_DATAS" directorySegmentName="seg_0" id="6778E379-15BE-5C09-A8C0-4B3E9847F8C2">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[data_fim >= data_inicio]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_EVENTO_VAGAS" directorySegmentName="seg_0" id="EC56BBC4-403A-5899-8556-F9505826F4E4">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[vagas_totais > 0]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_EVENTO_VALOR" directorySegmentName="seg_0" id="03497E36-AA8B-50DF-B7E2-87AFE7816D0B">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[valor_inscricao >= 0]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_EVENTO_TIPO" directorySegmentName="seg_0" id="DE1A5213-85C4-5578-9FC3-E3D8AC1E6306">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[tipo_evento IN ('ARTISTICO', 'ESPORTIVO', 'ACADEMICO', 'OUTROS')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_EVENTO_TOTAL_INSCRITOS" directorySegmentName="seg_0" id="064BF47C-F019-5865-B8A0-C77A5FADCE8E">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[total_inscritos >= 0 AND total_inscritos <= vagas_totais]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

@@ -1,0 +1,81 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="25BD6300-D64E-5A5B-ABA5-062431DE6730" name="PARTICIPANTE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CPF" id="156C4770-B37B-5CCB-B50F-0B7421294553">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11</dataTypeSize>
+<ownDataTypeParameters>11,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="NOME" id="9A694841-BADA-5ECF-81C5-1D338DBE30EF">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120</dataTypeSize>
+<ownDataTypeParameters>120,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="EMAIL" id="1AF864BA-075E-52E3-9874-7DD9BD59077A">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120</dataTypeSize>
+<ownDataTypeParameters>120,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DATA_NASCIMENTO" id="44073928-17F3-5B1A-B906-1046A605FE03">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="64A45DEC-CA3C-5A94-9E66-589117D0969B" name="PK_PARTICIPANTE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="156C4770-B37B-5CCB-B50F-0B7421294553"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9EF710F9-F749-5E92-963F-FAB33132FD7B" name="UK_PARTICIPANTE_EMAIL">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1AF864BA-075E-52E3-9874-7DD9BD59077A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_PART_CPF" directorySegmentName="seg_0" id="7101FB9F-6663-5F46-A9BE-F7847A2B855E">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[cpf ~ '^[0-9]{11}$']]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

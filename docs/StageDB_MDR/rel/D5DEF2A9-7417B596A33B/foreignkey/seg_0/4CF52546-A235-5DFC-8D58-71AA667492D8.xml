@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="4CF52546-A235-5DFC-8D58-71AA667492D8" containerWithKeyObject="03405A4F-BAFC-5C64-9A21-9772514513B8" localFKIndex="BDB1FE28-D364-5214-8B74-30C22B046806" name="FK_PJ_ORGANIZADOR">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<referredTableLongName>ORGANIZADOR</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>BAD0C2F7-50D2-56E3-B341-DB8B09852ACD</referredTableID>
+<keyObject>2263DCE3-993B-50C0-B76E-89D25263EB9A</keyObject>
+<referredKeyID>2263DCE3-993B-50C0-B76E-89D25263EB9A</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>ID_ORGANIZADOR</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

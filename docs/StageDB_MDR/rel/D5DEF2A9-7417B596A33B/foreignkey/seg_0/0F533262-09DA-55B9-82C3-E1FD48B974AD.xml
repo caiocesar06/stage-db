@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="0F533262-09DA-55B9-82C3-E1FD48B974AD" containerWithKeyObject="C66DFD94-ABDC-5115-ADE0-E90FFE3D846D" localFKIndex="68378F19-1ADB-545B-BE1E-3A5A2C680042" name="FK_ACA_EVENTO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<referredTableLongName>EVENTO</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>F0046281-BECB-53D2-BA43-5471738A8CCF</referredTableID>
+<keyObject>D19647A6-7437-521E-8650-198DDD7FF21F</keyObject>
+<referredKeyID>D19647A6-7437-521E-8650-198DDD7FF21F</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>COD_EVENTO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

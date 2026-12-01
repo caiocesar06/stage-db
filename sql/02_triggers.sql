@@ -1,5 +1,5 @@
 -- =============================================================================
--- Stage DB - Etapa 3: Gatilhos (Triggers PL/pgSQL - 7 regras de negocio)
+-- Stage DB - Etapa 3: Gatilhos 
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
@@ -15,7 +15,7 @@ BEGIN
      WHERE cod_local = NEW.cod_local;
 
     IF NEW.vagas_totais > v_capacidade THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN01): vagas_totais (%) excede a capacidade maxima (%) do local escolhido.',
+        RAISE EXCEPTION 'Regra de negocio violada: vagas_totais (%) excede a capacidade maxima (%) do local escolhido.',
             NEW.vagas_totais, v_capacidade;
     END IF;
 
@@ -29,19 +29,19 @@ BEFORE INSERT OR UPDATE OF vagas_totais, cod_local ON evento
 FOR EACH ROW EXECUTE FUNCTION fn_validar_vagas_capacidade();
 
 -- -----------------------------------------------------------------------------
--- GATILHO 2: Disjuncao da categoria ORGANIZADOR (nao pode ser PF e PJ ao mesmo tempo)
+-- GATILHO 2: Disjuncao da categoria ORGANIZADOR
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_validar_disjuncao_organizador()
 RETURNS TRIGGER AS $$
 BEGIN
     IF TG_TABLE_NAME = 'pessoa_fisica' THEN
         IF EXISTS (SELECT 1 FROM pessoa_juridica WHERE id_organizador = NEW.id_organizador) THEN
-            RAISE EXCEPTION 'Regra de negocio violada (RN02): id_organizador % ja esta vinculado a uma Pessoa Juridica.',
+            RAISE EXCEPTION 'Regra de negocio violada: id_organizador % ja esta vinculado a uma Pessoa Juridica.',
                 NEW.id_organizador;
         END IF;
     ELSIF TG_TABLE_NAME = 'pessoa_juridica' THEN
         IF EXISTS (SELECT 1 FROM pessoa_fisica WHERE id_organizador = NEW.id_organizador) THEN
-            RAISE EXCEPTION 'Regra de negocio violada (RN02): id_organizador % ja esta vinculado a uma Pessoa Fisica.',
+            RAISE EXCEPTION 'Regra de negocio violada: id_organizador % ja esta vinculado a uma Pessoa Fisica.',
                 NEW.id_organizador;
         END IF;
     END IF;
@@ -61,7 +61,6 @@ FOR EACH ROW EXECUTE FUNCTION fn_validar_disjuncao_organizador();
 
 -- -----------------------------------------------------------------------------
 -- GATILHO 3: Consistencia da especializacao disjunta de EVENTO
---            (subclasse deve coincidir com evento.tipo_evento)
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_validar_subclasse_evento()
 RETURNS TRIGGER AS $$
@@ -74,7 +73,7 @@ BEGIN
      WHERE cod_evento = NEW.cod_evento;
 
     IF v_tipo IS DISTINCT FROM v_esperado THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN03): evento % e do tipo %, nao pode ser inserido na subclasse %.',
+        RAISE EXCEPTION 'Regra de negocio violada: evento % e do tipo %, nao pode ser inserido na subclasse %.',
             NEW.cod_evento, v_tipo, v_esperado;
     END IF;
 
@@ -116,7 +115,7 @@ BEGIN
      WHERE cod_evento = NEW.cod_evento;
 
     IF NEW.data_atividade < v_inicio OR NEW.data_atividade > v_fim THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN04): data da atividade (%) fora do periodo do evento (% a %).',
+        RAISE EXCEPTION 'Regra de negocio violada: data da atividade (%) fora do periodo do evento (% a %).',
             NEW.data_atividade, v_inicio, v_fim;
     END IF;
 
@@ -130,8 +129,7 @@ BEFORE INSERT OR UPDATE OF data_atividade, cod_evento ON atividade
 FOR EACH ROW EXECUTE FUNCTION fn_validar_data_atividade();
 
 -- -----------------------------------------------------------------------------
--- GATILHO 5: Validacoes na inscricao (isencao em evento gratuito, limite de vagas
---            e classificacao etaria em eventos artisticos) + atualizacao automatica
+-- GATILHO 5: Validacoes na inscricao + atualizacao automatica
 --            do atributo derivado EVENTO.total_inscritos
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_validar_inscricao()
@@ -162,7 +160,7 @@ BEGIN
            AND NOT (TG_OP = 'UPDATE' AND cpf_participante = OLD.cpf_participante);
 
         IF v_ativos_atual >= v_evento.vagas_totais THEN
-            RAISE EXCEPTION 'Regra de negocio violada (RN05): evento % atingiu o limite de % vagas.',
+            RAISE EXCEPTION 'Regra de negocio violada: evento % atingiu o limite de % vagas.',
                 NEW.cod_evento, v_evento.vagas_totais;
         END IF;
 
@@ -179,7 +177,7 @@ BEGIN
 
                 v_idade := EXTRACT(YEAR FROM AGE(v_evento.data_inicio, v_dt_nasc));
                 IF v_idade < v_classif THEN
-                    RAISE EXCEPTION 'Regra de negocio violada (RN06): participante com % anos nao atende a classificacao etaria minima de % anos do evento artistico %.',
+                    RAISE EXCEPTION 'Regra de negocio violada: participante com % anos nao atende a classificacao etaria minima de % anos do evento artistico %.',
                         v_idade, v_classif, NEW.cod_evento;
                 END IF;
             END IF;
@@ -250,12 +248,12 @@ BEGIN
        AND cpf_participante = NEW.cpf_participante;
 
     IF v_status IS NULL THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN07): participante % nao possui inscricao previa no evento %.',
+        RAISE EXCEPTION 'Regra de negocio violada: participante % nao possui inscricao previa no evento %.',
             NEW.cpf_participante, NEW.cod_evento;
     END IF;
 
     IF v_status NOT IN ('PAGO', 'ISENTO') THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN07): inscricao do participante % no evento % esta com status %, exigindo PAGO ou ISENTO para participar da atividade.',
+        RAISE EXCEPTION 'Regra de negocio violada: inscricao do participante % no evento % esta com status %, exigindo PAGO ou ISENTO para participar da atividade.',
             NEW.cpf_participante, NEW.cod_evento, v_status;
     END IF;
 
@@ -270,7 +268,6 @@ FOR EACH ROW EXECUTE FUNCTION fn_validar_participacao();
 
 -- -----------------------------------------------------------------------------
 -- GATILHO 7: Emissao de certificado exige presenca confirmada ('S') em PARTICIPA
---            (a existencia da participacao e unicidade 1:1 ja sao garantidas pela PK/FK)
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION fn_validar_certificado()
 RETURNS TRIGGER AS $$
@@ -284,7 +281,7 @@ BEGIN
        AND cpf_participante = NEW.cpf_participante;
 
     IF v_presenca IS DISTINCT FROM 'S' THEN
-        RAISE EXCEPTION 'Regra de negocio violada (RN08): certificado bloqueado - participante % nao possui presenca confirmada na atividade % do evento %.',
+        RAISE EXCEPTION 'Regra de negocio violada: certificado bloqueado - participante % nao possui presenca confirmada na atividade % do evento %.',
             NEW.cpf_participante, NEW.num_atividade, NEW.cod_evento;
     END IF;
 

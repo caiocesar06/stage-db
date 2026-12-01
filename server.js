@@ -24,7 +24,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // =============================================================================
-// METADADOS DAS 15 TABELAS (WHITELIST RIGOROSA PARA CRUD SEGURO E GENERICO)
+// METADADOS DAS 15 TABELAS
 // =============================================================================
 const TABLES = {
   organizador: {
@@ -220,15 +220,10 @@ const TABLES = {
 };
 
 // =============================================================================
-// OS 5 RELATORIOS SQL OBRIGATORIOS (ETAPA 5b)
+// OS 5 RELATORIOS SQL OBRIGATORIOS
 // =============================================================================
-const RELATORIOS = {
-  1: {
-    id: 1,
-    titulo: 'Relatório 1 — Programação Detalhada de Atividades',
-    requisito: 'Item 5.b.1: Junção interna (INNER JOIN) de no mínimo duas tabelas',
-    descricao: 'Cruza EVENTO, LOCAL_EVENTO, ATIVIDADE e CATALOGO_ATIVIDADE via INNER JOIN para exibir a agenda completa de atividades instanciadas.',
-    sql: `SELECT
+const CONSULTAS_RELATORIOS = {
+  1: `SELECT
     e.cod_evento,
     e.titulo            AS evento,
     e.tipo_evento,
@@ -244,116 +239,108 @@ INNER JOIN local_evento l       ON l.cod_local    = e.cod_local
 INNER JOIN atividade a          ON a.cod_evento   = e.cod_evento
 INNER JOIN catalogo_atividade c ON c.cod_catalogo = a.cod_catalogo
 ORDER BY e.data_inicio, a.data_atividade, a.hora_inicio;`,
-  },
-  2: {
-    id: 2,
-    titulo: 'Relatório 2 — Eventos e Inscrições (Incluindo Eventos Sem Inscritos)',
-    requisito: 'Item 5.b.2: Junção externa (LEFT OUTER JOIN) de no mínimo duas tabelas',
-    descricao: 'Utiliza LEFT OUTER JOIN entre EVENTO, INSCREVE e PARTICIPANTE para listar todos os eventos cadastrados, preservando inclusive aqueles sem inscrições.',
-    sql: `SELECT
+  2: `SELECT
     e.cod_evento,
     e.titulo            AS evento,
     e.tipo_evento,
     l.nome_local        AS local,
     e.vagas_totais,
     e.valor_inscricao,
-    COALESCE(p.nome, '— Sem inscritos —') AS participante,
+    p.nome AS participante,
     i.data_inscricao,
-    COALESCE(i.status_pagamento, '—')     AS status_pagamento
+    i.status_pagamento
 FROM evento e
 INNER JOIN local_evento l      ON l.cod_local  = e.cod_local
 LEFT OUTER JOIN inscreve i     ON i.cod_evento = e.cod_evento
 LEFT OUTER JOIN participante p ON p.cpf        = i.cpf_participante
 ORDER BY e.cod_evento, i.data_inscricao NULLS LAST;`,
+  3: `SELECT
+    e.cod_evento,
+    e.titulo AS evento,
+    e.tipo_evento,
+    l.nome_local AS local,
+    e.vagas_totais,
+    COUNT(i.cpf_participante) AS inscritos_ativos,
+    ROUND(100.0 * COUNT(i.cpf_participante) / e.vagas_totais, 2) AS ocupacao_pct
+FROM evento e
+INNER JOIN local_evento l ON l.cod_local = e.cod_local
+LEFT JOIN inscreve i
+    ON i.cod_evento = e.cod_evento
+    AND i.status_pagamento <> 'CANCELADO'
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, e.vagas_totais
+ORDER BY inscritos_ativos DESC, e.cod_evento;`,
+  4: `SELECT
+    e.cod_evento,
+    e.titulo AS evento,
+    e.tipo_evento,
+    l.nome_local AS local,
+    COUNT(i.cpf_participante) AS inscritos_ativos
+FROM evento e
+INNER JOIN local_evento l ON l.cod_local = e.cod_local
+LEFT JOIN inscreve i
+    ON i.cod_evento = e.cod_evento
+    AND i.status_pagamento <> 'CANCELADO'
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local
+HAVING COUNT(i.cpf_participante) >= 2
+ORDER BY inscritos_ativos DESC, e.cod_evento;`,
+  5: `SELECT
+    e.cod_evento,
+    e.titulo AS evento,
+    e.tipo_evento,
+    l.nome_local AS local,
+    COUNT(i.cpf_participante) AS inscritos_ativos,
+    media.media_geral
+FROM evento e
+INNER JOIN local_evento l ON l.cod_local = e.cod_local
+LEFT JOIN inscreve i
+    ON i.cod_evento = e.cod_evento
+    AND i.status_pagamento <> 'CANCELADO'
+CROSS JOIN (
+    SELECT ROUND(AVG(contagem.qtd_inscritos), 2) AS media_geral
+    FROM (
+        SELECT e2.cod_evento, COUNT(i2.cpf_participante) AS qtd_inscritos
+        FROM evento e2
+        LEFT JOIN inscreve i2
+            ON i2.cod_evento = e2.cod_evento
+            AND i2.status_pagamento <> 'CANCELADO'
+        GROUP BY e2.cod_evento
+    ) contagem
+) media
+GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, media.media_geral
+HAVING COUNT(i.cpf_participante) > media.media_geral
+ORDER BY inscritos_ativos DESC;`,
+};
+
+const RELATORIOS = {
+  1: {
+    id: 1,
+    titulo: 'Relatório 1 — Programação Detalhada de Atividades',
+    requisito: 'Junção interna de Eventos, Local, Atividades e Catálogo de Atividades',
+    descricao: 'Cruza EVENTO, LOCAL_EVENTO, ATIVIDADE e CATALOGO_ATIVIDADE via INNER JOIN para exibir a agenda completa de atividades instanciadas.',
+  },
+  2: {
+    id: 2,
+    titulo: 'Relatório 2 — Eventos e Inscrições',
+    requisito: 'Junção externa entre EVENTO, INSCREVE e PARTICIPANTE para preservar eventos sem inscrições',
+    descricao: 'Utiliza LEFT OUTER JOIN entre EVENTO, INSCREVE e PARTICIPANTE para listar todos os eventos cadastrados, preservando inclusive aqueles sem inscrições.',
   },
   3: {
     id: 3,
-    titulo: 'Relatório 3 — Ocupação e Receita Consolidada por Evento',
-    requisito: 'Item 5.b.3: Sentença de grupo (GROUP BY) envolvendo a junção externa anterior',
-    descricao: 'Agrupa os dados da junção externa do Relatório 2 por evento, contabilizando inscritos ativos, pagos, taxa de ocupação (%) e receita confirmada.',
-    sql: `SELECT
-    e.cod_evento,
-    e.titulo                                                             AS evento,
-    e.tipo_evento,
-    l.nome_local                                                         AS local,
-    e.vagas_totais,
-    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
-    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento = 'PAGO')       AS inscritos_pagos,
-    ROUND(
-        100.0 * COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO')
-        / e.vagas_totais, 2
-    )                                                                    AS ocupacao_pct,
-    COALESCE(
-        SUM(CASE WHEN i.status_pagamento = 'PAGO' THEN e.valor_inscricao ELSE 0.00 END),
-        0.00
-    )                                                                    AS receita_confirmada
-FROM evento e
-INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
-LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
-GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, e.vagas_totais, e.valor_inscricao
-ORDER BY inscritos_ativos DESC, receita_confirmada DESC, e.cod_evento;`,
+    titulo: 'Relatório 3 — Inscrições Ativas e Ocupação',
+    requisito: 'Sentença de grupo envolvendo a junção externa anterior',
+    descricao: 'Agrupa as inscrições ativas por evento e calcula a taxa de ocupação.',
   },
   4: {
     id: 4,
-    titulo: 'Relatório 4 — Eventos com Alta Adesão (Mínimo 2 Inscritos Ativos)',
-    requisito: 'Item 5.b.4: Sentença com cláusula HAVING a partir da consulta de grupo anterior',
-    descricao: 'Aplica HAVING sobre o agrupamento do Relatório 3 para destacar somente os eventos com pelo menos 2 inscrições ativas.',
-    sql: `SELECT
-    e.cod_evento,
-    e.titulo                                                             AS evento,
-    e.tipo_evento,
-    l.nome_local                                                         AS local,
-    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
-    COALESCE(
-        SUM(CASE WHEN i.status_pagamento = 'PAGO' THEN e.valor_inscricao ELSE 0.00 END),
-        0.00
-    )                                                                    AS receita_confirmada
-FROM evento e
-INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
-LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
-GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local, e.valor_inscricao
-HAVING COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') >= 2
-ORDER BY inscritos_ativos DESC, receita_confirmada DESC;`,
+    titulo: 'Relatório 4 — Eventos com Alta Adesão',
+    requisito: 'Sentença com cláusula HAVING a partir da consulta de grupo anterior',
+    descricao: 'Mostra os eventos que possuem pelo menos duas inscrições ativas.',
   },
   5: {
     id: 5,
     titulo: 'Relatório 5 — Eventos Acima da Média Geral de Inscritos',
-    requisito: 'Item 5.b.5: Sentença envolvendo subconsulta a partir das consultas anteriores',
-    descricao: 'Combina a agregação com LEFT OUTER JOIN e HAVING a uma subconsulta que calcula a média geral de inscritos ativos entre todos os eventos, além de subconsulta de certificados emitidos.',
-    sql: `SELECT
-    e.cod_evento,
-    e.titulo                                                             AS evento,
-    e.tipo_evento,
-    l.nome_local                                                         AS local,
-    COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') AS inscritos_ativos,
-    (
-        SELECT COUNT(*)
-          FROM certificado cert
-         WHERE cert.cod_evento = e.cod_evento
-    )                                                                    AS certificados_emitidos,
-    ROUND((
-        SELECT AVG(sub.qtd_ativos)
-          FROM (
-              SELECT COUNT(i2.cpf_participante) FILTER (WHERE i2.status_pagamento <> 'CANCELADO') AS qtd_ativos
-                FROM evento e2
-                LEFT OUTER JOIN inscreve i2 ON i2.cod_evento = e2.cod_evento
-               GROUP BY e2.cod_evento
-          ) sub
-    ), 2)                                                                AS media_geral_inscritos
-FROM evento e
-INNER JOIN local_evento l  ON l.cod_local  = e.cod_local
-LEFT OUTER JOIN inscreve i ON i.cod_evento = e.cod_evento
-GROUP BY e.cod_evento, e.titulo, e.tipo_evento, l.nome_local
-HAVING COUNT(i.cpf_participante) FILTER (WHERE i.status_pagamento <> 'CANCELADO') > (
-    SELECT AVG(sub.qtd_ativos)
-      FROM (
-          SELECT COUNT(i2.cpf_participante) FILTER (WHERE i2.status_pagamento <> 'CANCELADO') AS qtd_ativos
-            FROM evento e2
-            LEFT OUTER JOIN inscreve i2 ON i2.cod_evento = e2.cod_evento
-           GROUP BY e2.cod_evento
-      ) sub
-)
-ORDER BY inscritos_ativos DESC, certificados_emitidos DESC;`,
+    requisito: 'Sentença envolvendo subconsulta a partir das consultas anteriores',
+    descricao: 'Compara a quantidade de inscrições ativas de cada evento com a média geral, calculada em uma subconsulta.',
   },
 };
 
@@ -414,6 +401,95 @@ app.get('/api/dashboard', async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// Catálogo público apresentado na página inicial
+app.get('/api/eventos-publicos', async (req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT
+        e.cod_evento,
+        e.titulo,
+        e.data_inicio,
+        e.data_fim,
+        e.vagas_totais,
+        e.valor_inscricao,
+        e.tipo_evento,
+        e.total_inscritos,
+        l.nome_local,
+        l.cidade
+      FROM evento e
+      JOIN local_evento l ON l.cod_local = e.cod_local
+      ORDER BY e.data_inicio, e.cod_evento
+    `);
+    res.json({ eventos: formatRows(rows) });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/eventos/:codEvento/inscricoes', async (req, res) => {
+  const codEvento = Number(req.params.codEvento);
+  const { nome, email, data_nascimento: dataNascimento } = req.body || {};
+  const cpfInput = String(req.body?.cpf || '').trim();
+  const cpf = cpfInput.replace(/\D/g, '');
+
+  if (!Number.isInteger(codEvento) || codEvento < 1) {
+    return res.status(400).json({ error: 'Código de evento inválido.' });
+  }
+  if (!/^(\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/.test(cpfInput)
+      || !nome?.trim() || !email?.trim() || !dataNascimento) {
+    return res.status(400).json({ error: 'Informe CPF, nome, e-mail e data de nascimento válidos.' });
+  }
+
+  let client;
+  try {
+    client = await pool.connect();
+    await client.query('BEGIN');
+
+    const evento = await client.query(
+      'SELECT cod_evento FROM evento WHERE cod_evento = $1',
+      [codEvento]
+    );
+    if (evento.rowCount === 0) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'Evento não encontrado.' });
+    }
+
+    await client.query(
+      `INSERT INTO participante (cpf, nome, email, data_nascimento)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (cpf) DO NOTHING`,
+      [cpf, nome.trim(), email.trim(), dataNascimento]
+    );
+
+    const inscricao = await client.query(
+      `INSERT INTO inscreve (cod_evento, cpf_participante, status_pagamento)
+       VALUES ($1, $2, 'PENDENTE')
+       RETURNING status_pagamento`,
+      [codEvento, cpf]
+    );
+
+    await client.query('COMMIT');
+    res.status(201).json({
+      ok: true,
+      status_pagamento: inscricao.rows[0].status_pagamento,
+      message: 'Inscrição registrada com sucesso.',
+    });
+  } catch (err) {
+    if (client) await client.query('ROLLBACK');
+    const status = err.code === '23505' ? 409
+      : err.code?.startsWith('23') || err.code === 'P0001' ? 400
+      : 500;
+    res.status(status).json({
+      error: err.code === '23505'
+        ? 'Este participante já está inscrito ou o e-mail pertence a outro CPF.'
+        : err.message,
+      detail: err.detail || null,
+    });
+  } finally {
+    if (client) client.release();
   }
 });
 
@@ -565,16 +641,17 @@ app.delete('/api/tabelas/:tabela', async (req, res) => {
 // RELATORIOS SQL (1 a 5)
 app.get('/api/relatorios/:id', async (req, res) => {
   const rel = RELATORIOS[req.params.id];
-  if (!rel) return res.status(404).json({ error: 'Relatório inválido.' });
+  const consulta = CONSULTAS_RELATORIOS[req.params.id];
+  if (!rel || !consulta) return res.status(404).json({ error: 'Relatório inválido.' });
   try {
-    const { rows, fields } = await pool.query(rel.sql);
+    const { rows, fields } = await pool.query(consulta);
     res.json({
       ...rel,
       columns: fields.map((f) => f.name),
       rows: formatRows(rows),
     });
   } catch (err) {
-    res.status(500).json({ error: err.message, sql: rel.sql });
+    res.status(500).json({ error: err.message });
   }
 });
 

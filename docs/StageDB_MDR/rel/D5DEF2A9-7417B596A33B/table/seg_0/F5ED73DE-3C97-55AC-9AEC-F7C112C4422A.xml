@@ -1,0 +1,98 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="F5ED73DE-3C97-55AC-9AEC-F7C112C4422A" name="INSCREVE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="COD_EVENTO" id="BA787F3E-F200-52BE-A8B5-C5003FD8EB7A">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="D8CAD541-DBF4-5B68-85D3-9CDBB96B52F8" referredColumn="A09AD2E9-7E49-5E2B-A9E7-C103B1977ADE"/>
+</associations>
+</Column>
+<Column name="CPF_PARTICIPANTE" id="7CDBEEC2-4C56-58C5-ABEB-4410BA7B088B">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11</dataTypeSize>
+<ownDataTypeParameters>11,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="110B459A-65B5-51E8-B8C9-61E6EC708B04" referredColumn="156C4770-B37B-5CCB-B50F-0B7421294553"/>
+</associations>
+</Column>
+<Column name="DATA_INSCRICAO" id="BBFBD553-E598-5F06-AE71-FDDFF3BD56F7">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<defaultValue>CURRENT_DATE</defaultValue>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="STATUS_PAGAMENTO" id="7A01929F-2214-5909-8FD8-3387DFCF0F1C">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="35825757-7706-5187-B4C8-CF0764EDD3C9" name="PK_INSCREVE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BA787F3E-F200-52BE-A8B5-C5003FD8EB7A"/>
+<colUsage columnID="7CDBEEC2-4C56-58C5-ABEB-4410BA7B088B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="6BD70FF4-186F-5476-8830-5DC8B664508B" name="FK_INSCREVE_EVENTO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BA787F3E-F200-52BE-A8B5-C5003FD8EB7A"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="590EF9FF-13DF-5FC3-A65F-AB008A39D807" name="FK_INSCREVE_PARTICIPANTE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="7CDBEEC2-4C56-58C5-ABEB-4410BA7B088B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_INSCREVE_STATUS" directorySegmentName="seg_0" id="464356B9-9854-5156-A27F-B1E86EFC4622">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[status_pagamento IN ('PENDENTE', 'PAGO', 'ISENTO', 'CANCELADO')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

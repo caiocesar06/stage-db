@@ -1,0 +1,16 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="D1968876-90AD-594A-BD65-C88F41CEA627" containerWithKeyObject="BF687ABC-4340-5048-9A79-E66B94620E96" localFKIndex="70E46350-B6FA-570E-9DD9-14C567DA7201" name="FK_ATIV_CATALOGO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<referredTableLongName>CATALOGO_ATIVIDADE</referredTableLongName>
+<deleteRule>RESTRICT</deleteRule>
+<referredTableID>078F2B05-042A-557D-899E-F5DEF462D695</referredTableID>
+<keyObject>256C1EC7-DC79-5D6F-A3BC-3EF2BF58610A</keyObject>
+<referredKeyID>256C1EC7-DC79-5D6F-A3BC-3EF2BF58610A</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>COD_CATALOGO</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

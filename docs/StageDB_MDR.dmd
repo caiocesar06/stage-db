@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="StageDB_MDR" id="39926DBB-1473-50B7-9639-C0CB9386204F" version="3.5">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>39926DBB-1473-50B7-9639-C0CB9386204F</designId>
+</OSDM_Design>

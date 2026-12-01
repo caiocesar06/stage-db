@@ -1,0 +1,124 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="463BFADE-E5E0-52F8-9DE4-48441B483A83" name="CERTIFICADO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="COD_EVENTO" id="37206180-5E45-5E1B-BA3B-FBB512666C38">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A28F26D3-6CE0-5AF3-8D64-D1FA54EC9573" referredColumn="EF229D89-4B7F-5CE3-9B75-E88109AC39EB"/>
+</associations>
+</Column>
+<Column name="NUM_ATIVIDADE" id="1BEEF520-BAC6-5C4A-81F2-DF7F506B7F7C">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A28F26D3-6CE0-5AF3-8D64-D1FA54EC9573" referredColumn="1C231963-5AE7-5ACF-9CE6-8B7E696E36E1"/>
+</associations>
+</Column>
+<Column name="CPF_PARTICIPANTE" id="E749328D-C8CE-5379-A34B-054237EA51DD">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11</dataTypeSize>
+<ownDataTypeParameters>11,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="A28F26D3-6CE0-5AF3-8D64-D1FA54EC9573" referredColumn="34BDA8E6-06E1-5565-92E0-3ACAD30FCF40"/>
+</associations>
+</Column>
+<Column name="COD_VALIDACAO" id="2A1AF84F-B6EF-5249-8DF4-6065B2B78BF7">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>32</dataTypeSize>
+<ownDataTypeParameters>32,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DATA_EMISSAO" id="7EBE33D0-1F74-5EF1-A2CE-DD2D5CE5468F">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<defaultValue>CURRENT_DATE</defaultValue>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CARGA_HORARIA" id="18451CF8-AEF6-5AB2-879C-B24C6E3F59D2">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>5</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,5,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="0871029F-66E3-55CC-BD4E-003CF8AA5A43" name="PK_CERTIFICADO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="37206180-5E45-5E1B-BA3B-FBB512666C38"/>
+<colUsage columnID="1BEEF520-BAC6-5C4A-81F2-DF7F506B7F7C"/>
+<colUsage columnID="E749328D-C8CE-5379-A34B-054237EA51DD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="AA79D431-2423-5E1D-926C-FAAEC1980A56" name="UK_CERT_VALIDACAO">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2A1AF84F-B6EF-5249-8DF4-6065B2B78BF7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FB209DCA-0C8B-5BF2-A397-DE2C1F5B695E" name="FK_CERT_PARTICIPA">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="37206180-5E45-5E1B-BA3B-FBB512666C38"/>
+<colUsage columnID="1BEEF520-BAC6-5C4A-81F2-DF7F506B7F7C"/>
+<colUsage columnID="E749328D-C8CE-5379-A34B-054237EA51DD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_CERT_CARGA" directorySegmentName="seg_0" id="E6D0DDE0-1FF5-5479-BE70-F9A0666A01A4">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[carga_horaria > 0]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

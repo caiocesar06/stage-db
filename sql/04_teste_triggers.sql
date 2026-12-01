@@ -1,7 +1,5 @@
 -- =============================================================================
 -- Stage DB - Etapa 3/4: Bateria de Testes dos 7 Gatilhos e Restricoes DDL
--- Executa cada violacao controlada dentro de bloco DO..EXCEPTION para capturar
--- as mensagens reais dos gatilhos sem corromper o banco povoado.
 -- =============================================================================
 
 SELECT '=== CONTAGEM DE REGISTROS NAS 15 TABELAS ===' AS secao;
@@ -24,7 +22,7 @@ SELECT tabela, total FROM (
     UNION ALL SELECT 'certificado',        COUNT(*) FROM certificado
 ) t ORDER BY tabela;
 
--- Testes dos 7 gatilhos (todos devem ser BLOQUEADOS com mensagem clara):
+-- Testes dos 7 gatilhos:
 DO $$
 DECLARE
     v_msg TEXT;

@@ -1,8 +1,6 @@
 -- =============================================================================
--- Stage DB - Etapa 3: DDL (Modelo de Dados Relacional - PostgreSQL 17)
--- Mapeamento integral do DER (StageDB_DER.dia) segundo Elmasri & Navathe (Cap. 9)
+-- Stage DB - Etapa 3: DDL
 -- =============================================================================
-
 -- Limpeza segura em ordem inversa de dependencias (opcional para recriacao)
 DROP TABLE IF EXISTS certificado CASCADE;
 DROP TABLE IF EXISTS participa CASCADE;
@@ -22,7 +20,6 @@ DROP TABLE IF EXISTS organizador CASCADE;
 
 -- -----------------------------------------------------------------------------
 -- 1. CATEGORIA / TIPO UNIAO: ORGANIZADOR = PESSOA_FISICA U PESSOA_JURIDICA
---    (Cap. 9, Etapa 9 - chave substituta id_organizador)
 -- -----------------------------------------------------------------------------
 CREATE TABLE organizador (
     id_organizador SERIAL PRIMARY KEY,
@@ -96,7 +93,7 @@ CREATE TABLE evento (
 );
 
 -- -----------------------------------------------------------------------------
--- 4. SUBCLASSES DISJUNTAS E TOTAIS DE EVENTO (Etapa 8 - Opcao 1)
+-- 4. SUBCLASSES DISJUNTAS E TOTAIS DE EVENTO
 -- -----------------------------------------------------------------------------
 CREATE TABLE evento_artistico (
     cod_evento           INTEGER     PRIMARY KEY,
@@ -140,7 +137,7 @@ CREATE TABLE evento_outros (
 );
 
 -- -----------------------------------------------------------------------------
--- 5. CATALOGO DE ATIVIDADES E ENTIDADE FRACA ATIVIDADE (Etapas 1, 3 e 5)
+-- 5. CATALOGO DE ATIVIDADES E ENTIDADE FRACA ATIVIDADE
 -- -----------------------------------------------------------------------------
 CREATE TABLE catalogo_atividade (
     cod_catalogo   SERIAL       PRIMARY KEY,
@@ -170,7 +167,7 @@ CREATE TABLE atividade (
 );
 
 -- -----------------------------------------------------------------------------
--- 6. PARTICIPANTE, INSCRICAO (N:M) E AGREGACAO PARTICIPA (N:M) (Etapas 1 e 6)
+-- 6. PARTICIPANTE, INSCRICAO E AGREGACAO PARTICIPA 
 -- -----------------------------------------------------------------------------
 CREATE TABLE participante (
     cpf             CHAR(11)     PRIMARY KEY,
@@ -219,10 +216,7 @@ CREATE TABLE participa (
 );
 
 -- -----------------------------------------------------------------------------
--- 7. ENTIDADE FRACA CERTIFICADO DEPENDENTE DA AGREGACAO PARTICIPA (Etapas 3 e 4)
---    PK = FK composta garante estruturalmente:
---    (a) so existe certificado se houver participacao previa em PARTICIPA;
---    (b) no maximo 1 certificado por participante na mesma atividade.
+-- 7. ENTIDADE FRACA CERTIFICADO DEPENDENTE DA AGREGACAO PARTICIPA
 -- -----------------------------------------------------------------------------
 CREATE TABLE certificado (
     cod_evento       INTEGER      NOT NULL,

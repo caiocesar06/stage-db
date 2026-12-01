@@ -1,0 +1,119 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="B1727240-A318-5B6B-A38D-54B6BC552898" name="PARTICIPA">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="COD_EVENTO" id="EF229D89-4B7F-5CE3-9B75-E88109AC39EB">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6B364537-4F72-5190-B599-E65B69AD9D9E" referredColumn="53705C77-3575-5A88-9B91-458F28CFBC44"/>
+</associations>
+</Column>
+<Column name="NUM_ATIVIDADE" id="1C231963-5AE7-5ACF-9CE6-8B7E696E36E1">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6B364537-4F72-5190-B599-E65B69AD9D9E" referredColumn="1D28DF70-D857-5EA6-A750-2F7EE854CE87"/>
+</associations>
+</Column>
+<Column name="CPF_PARTICIPANTE" id="34BDA8E6-06E1-5565-92E0-3ACAD30FCF40">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>11</dataTypeSize>
+<ownDataTypeParameters>11,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="6FB18374-0C3A-5F31-8854-6A95A4316001" referredColumn="156C4770-B37B-5CCB-B50F-0B7421294553"/>
+</associations>
+</Column>
+<Column name="PAPEL" id="E8BCE6C8-965B-5E4F-9C15-77F17D119AC2">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PRESENCA" id="DFB115BA-936B-5F2D-BD4D-227E4DE24644">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<defaultValue>'N'</defaultValue>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2F015834-ECBA-5507-B62D-700E548C71B0" name="PK_PARTICIPA">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EF229D89-4B7F-5CE3-9B75-E88109AC39EB"/>
+<colUsage columnID="1C231963-5AE7-5ACF-9CE6-8B7E696E36E1"/>
+<colUsage columnID="34BDA8E6-06E1-5565-92E0-3ACAD30FCF40"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="252967CB-3386-5C5A-86A2-D38F31B061C4" name="FK_PARTICIPA_ATIVIDADE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EF229D89-4B7F-5CE3-9B75-E88109AC39EB"/>
+<colUsage columnID="1C231963-5AE7-5ACF-9CE6-8B7E696E36E1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="87664948-0188-53A6-925B-9D0E0C454064" name="FK_PARTICIPA_PARTICIPANTE">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="34BDA8E6-06E1-5565-92E0-3ACAD30FCF40"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CHK_PART_PAPEL" directorySegmentName="seg_0" id="E298E77E-346A-5F8E-9BDB-716493A0CB02">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[papel IN ('OUVINTE', 'PALESTRANTE', 'MEDIADOR', 'COMPETIDOR', 'ARTISTA')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CHK_PART_PRESENCA" directorySegmentName="seg_0" id="49534D7D-1B65-506C-81FC-683E9DBA2BA4">
+<createdBy>Caio</createdBy>
+<createdTime>2026-12-01 18:15:00 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<rule><![CDATA[presenca IN ('S', 'N')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

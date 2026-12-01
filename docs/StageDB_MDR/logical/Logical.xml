@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="4C70A9B6-802A-89D4-8A39-6C5F664B0B82" mainViewID="FCD1741F-F79B-50D1-011E-9AE6DCA22812">
+<createdBy>User</createdBy>
+<createdTime>2026-10-23 17:08:17 UTC</createdTime>
+<ownerDesignName>StageDB_MDR</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>
